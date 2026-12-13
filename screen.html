@@ -2,454 +2,536 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Техномир брейн-ринг — экран ведущего</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Техномир брейн-ринг — Экран ведущего</title>
 <style>
-:root{--bg:#080b1b;--panel:rgba(17,22,48,.78);--line:rgba(190,205,255,.2);--cyan:#55dcff;--violet:#9870ff;--green:#39e59b;--muted:#aeb8d7}
-*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}
-body{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#f8f9ff;background:radial-gradient(ellipse at 18% 15%,#20275c 0,transparent 38%),radial-gradient(ellipse at 85% 85%,#321c61 0,transparent 40%),#080b1b}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(140,160,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(140,160,255,.12) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent)}
-#app{position:relative;width:100vw;height:100dvh;padding:2.4vh 3.2vw 2vh;display:flex;flex-direction:column;isolation:isolate}
-.brand{position:absolute;top:2.2vh;left:3.2vw;font-size:clamp(13px,1.05vw,22px);font-weight:900;letter-spacing:.13em;color:#fff;text-shadow:0 0 22px #55dcff66;z-index:5}
-.brand span{color:var(--cyan)}
-.sound{position:absolute;right:3.2vw;top:1.6vh;z-index:8;border:1px solid var(--line);border-radius:50px;background:#ffffff12;color:white;padding:10px 17px;font-size:clamp(12px,.9vw,17px);cursor:pointer;backdrop-filter:blur(14px)}
-.view{width:100%;height:100%;display:flex;flex-direction:column;min-height:0}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:26px;box-shadow:0 22px 70px #0006,inset 0 1px #ffffff12;backdrop-filter:blur(20px)}
-.lobby{display:grid;grid-template-columns:minmax(320px,.82fr) 1.18fr;gap:4vw;align-items:center;padding:5vh 2vw 2vh;height:100%}
-.qr-side{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.qr-card{width:min(31vh,20vw);aspect-ratio:1;background:#fff;border-radius:22px;padding:14px;box-shadow:0 0 55px #55dcff35}
-.qr-card img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
-.scan{font-size:clamp(19px,1.8vw,36px);font-weight:850;margin:2.5vh 0 .7vh;max-width:520px;line-height:1.15}
-.url{font-size:clamp(13px,.95vw,18px);color:#c4cce8;letter-spacing:.04em}
-.lobby-right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh}
-.eyebrow{font-size:clamp(13px,1vw,20px);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:800}
-.lobby-title{font-size:clamp(34px,4vw,78px);font-weight:950;line-height:1.02;text-align:center;margin:0;text-shadow:0 8px 40px #0008}
-.team-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;min-height:65px}
-.team-chip{display:flex;align-items:center;gap:12px;padding:12px 19px;border-radius:16px;background:#ffffff10;border:1px solid #ffffff20;font-size:clamp(16px,1.25vw,24px);font-weight:750}
-.team-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#071023;font-weight:950}
-.primary{border:0;border-radius:999px;padding:18px 54px;color:white;font-size:clamp(19px,1.55vw,30px);font-weight:900;letter-spacing:.02em;cursor:pointer;background:linear-gradient(105deg,#6956ed,#a34ff3);box-shadow:0 10px 35px #8554ff55;transition:.2s}
-.primary:hover{transform:translateY(-2px);filter:brightness(1.12)}.primary:disabled{opacity:.35;cursor:not-allowed;transform:none}
-.small-action{border:1px solid #ffffff24;background:#ffffff0b;color:#b9c3e3;border-radius:30px;padding:9px 18px;font-size:14px;cursor:pointer}
-.round-intro{height:100%;display:grid;place-items:center;padding-top:3vh}
-.intro-card{width:min(1120px,86vw);min-height:56vh;padding:7vh 6vw 5vh;position:relative;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.round-diamond{position:absolute;left:0;top:0;transform:translate(-28%,-35%) rotate(45deg);width:92px;height:92px;border-radius:18px;background:linear-gradient(135deg,#62e5ff,#8a61ff);box-shadow:0 0 40px #65caff77;display:grid;place-items:center}
-.round-diamond b{transform:rotate(-45deg);font-size:40px;color:#091126}
-.intro-kicker{font-size:clamp(14px,1.1vw,22px);color:var(--cyan);font-weight:850;letter-spacing:.22em;text-transform:uppercase}
-.intro-title{font-size:clamp(42px,5.1vw,96px);line-height:1.05;margin:2vh 0 4vh;font-weight:950}
-.intro-rule{height:1px;background:linear-gradient(90deg,transparent,#d9e2ff88,transparent);margin:0 0 4vh}
-.rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
-.rule-item{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
-.rule-num{font-size:clamp(35px,3.2vw,62px);font-weight:950;color:var(--cyan);line-height:1}
-.rule-text{font-size:clamp(14px,1.15vw,22px);color:#e1e6fa;max-width:170px;line-height:1.25}
-.question-view{padding-top:7vh;padding-bottom:1vh;gap:1.6vh;background-size:cover;background-position:center;border-radius:22px}
-.q-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
-.round-label{color:var(--cyan);font-size:clamp(13px,1vw,20px);font-weight:850;letter-spacing:.12em;text-transform:uppercase}
-.counter{color:#c0c9e6;font-size:clamp(14px,1vw,20px)}
-.question-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1vh 4vw;text-align:center}
-.q-text{font-size:clamp(30px,3.1vw,62px);line-height:1.17;font-weight:900;max-width:1500px;text-shadow:0 4px 20px #000b}
-.assoc-image{max-height:48vh;max-width:75vw;object-fit:contain;border-radius:22px;filter:drop-shadow(0 15px 35px #0009)}
-.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin:1vh 0 1.4vh}
-.opt{min-height:11vh;padding:1.6vh 2vw;border-radius:18px;border:1px solid #ffffff2a;background:rgba(13,18,42,.83);backdrop-filter:blur(15px);display:flex;align-items:center;gap:18px;font-size:clamp(18px,1.55vw,31px);font-weight:800;box-shadow:inset 0 1px #ffffff12;transition:.25s}
-.opt-letter{flex:0 0 48px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#ffffff13;color:var(--cyan);font-size:24px}
-.opt.correct{background:linear-gradient(110deg,#0d714e,#0b9864);border:2px solid #5affb7;box-shadow:0 0 35px #25e99a55}
-.opt.correct .opt-letter{background:#b4ffdc;color:#06442e}
-.opt.tf{text-align:center;justify-content:center;font-size:clamp(24px,2.2vw,43px)}
-.answer-meta{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#b8c2e0;font-size:clamp(12px,.9vw,17px);min-height:30px}
-.team-status{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.team-status span{padding:6px 12px;border-radius:20px;background:#ffffff10;border:1px solid #ffffff1a}
-.team-status .done{color:#5dffb5;border-color:#39e59b66}
-.bottom{display:flex;align-items:center;gap:20px;margin-top:auto}
-.progress{display:flex;gap:6px;flex:1}
-.seg{height:7px;flex:1;border-radius:8px;background:#ffffff22}.seg.active{background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 12px #55dcff77}.seg.done{background:#54dcb8}
-.timer{min-width:105px;text-align:right;font-size:clamp(21px,1.8vw,36px);font-weight:950;color:#fff;font-variant-numeric:tabular-nums}
-.timer.low{color:#ff7897}
-.note{font-size:clamp(13px,.95vw,18px);color:#d5dcf4;text-align:center;margin:0 0 .6vh}
-.leader-view{height:100%;align-items:center;justify-content:center;padding-top:5vh}
-.leader-card{width:min(1120px,88vw);padding:4vh 5vw;text-align:center}
-.leader-title{font-size:clamp(38px,4vw,76px);font-weight:950;margin:0 0 2vh}
-.leader-sub{color:var(--cyan);font-size:clamp(14px,1vw,20px);letter-spacing:.16em;text-transform:uppercase}
-table{width:100%;border-collapse:collapse;margin:2vh 0 3vh;font-size:clamp(19px,1.5vw,29px)}
-th,td{padding:1.35vh 1vw;border-bottom:1px solid #ffffff1a;text-align:center}th{color:#aab7dc;font-size:.72em;text-transform:uppercase;letter-spacing:.12em}td:nth-child(2){font-weight:850;text-align:left}.place{color:var(--cyan);font-weight:950}
-.empty{color:var(--muted);font-size:20px}
-.error{margin:auto;text-align:center;color:#ff9aac;font-size:24px}
-@media(max-aspect-ratio:4/3){.lobby{grid-template-columns:.8fr 1.2fr}.qr-card{width:25vw}.opt{min-height:10vh}}
+:root{--cy:#22d3ee;--vi:#8b5cf6;--line:rgba(255,255,255,.2);--card:rgba(6,8,35,.62)}
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#05041a;color:#fff;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+button{font-family:inherit;cursor:pointer;color:#fff}
+/* Сцена 1920x1080, масштабируется под любой экран */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;
+ background:radial-gradient(1100px 700px at 12% 0%,#2f1b82 0%,transparent 60%),radial-gradient(1000px 700px at 100% 100%,#0a4170 0%,transparent 55%),linear-gradient(160deg,#0d0b2e,#15142f 50%,#0a0f26)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.05) 1px,transparent 1px);background-size:60px 60px}
+#bgimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.4}
+#bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,26,.45),rgba(5,4,26,.8))}
+#logo{position:absolute;left:48px;top:34px;z-index:5;padding:12px 26px;border-radius:18px;font-weight:900;font-size:30px;letter-spacing:3px;
+ background:rgba(255,255,255,.08);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 0 30px rgba(139,92,246,.4)}
+#logo span{background:linear-gradient(90deg,var(--cy),#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ctl{position:absolute;left:760px;top:40px;z-index:5;display:flex;gap:14px}
+#ctl .ghost{font-size:24px;padding:12px 26px;backdrop-filter:blur(12px)}
+#snd{position:absolute;right:48px;top:34px;z-index:5;width:64px;height:64px;border-radius:50%;font-size:30px;background:rgba(255,255,255,.08);border:1px solid var(--line);backdrop-filter:blur(12px)}
+#aerr{position:absolute;left:48px;bottom:14px;z-index:5;padding:6px 16px;border-radius:10px;background:rgba(180,83,9,.9);font-size:20px;display:none}
+#net{position:absolute;right:130px;top:48px;z-index:5;padding:8px 18px;border-radius:12px;background:#b91c1c;font-size:22px;display:none}
+#view{position:absolute;inset:0;padding:120px 64px 0}
+.pill{padding:26px 90px;border:0;border-radius:999px;font-size:54px;font-weight:800;background:linear-gradient(135deg,#a855f7,#6d28d9);box-shadow:0 12px 50px rgba(139,92,246,.6);transition:.2s}
+.pill:hover{transform:scale(1.04)}
+.pill:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.ghost{padding:10px 24px;border-radius:14px;font-size:22px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+/* Лобби */
+.lobby{display:flex;gap:100px;height:900px;align-items:center}
+.lcol{width:640px;text-align:center}
+.qrplate{background:#fff;border-radius:48px;padding:44px;width:620px;height:620px;margin:0 auto 34px;box-shadow:0 0 70px rgba(34,211,238,.35)}
+.qrplate canvas{width:532px;height:532px;image-rendering:pixelated;display:block}
+.qrt{font-size:44px;font-weight:700;line-height:1.15}
+.qrl{font-size:26px;opacity:.7;margin-top:14px}
+.rcol{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:36px;height:820px;padding-top:20px}
+.rcol h1{font-size:80px;font-weight:900;line-height:1.05}
+.teams{display:flex;flex-wrap:wrap;gap:18px;align-content:flex-start;flex:1;overflow:hidden;width:100%}
+.chip{display:flex;align-items:center;gap:16px;padding:12px 30px 12px 12px;border-radius:999px;font-size:36px;font-weight:600;background:rgba(255,255,255,.09);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.chip i{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;background:linear-gradient(135deg,var(--vi),var(--cy))}
+.empty{font-size:34px;opacity:.55}
+/* Заставка раунда */
+.iw{height:900px;display:flex;align-items:center;justify-content:center}
+.icard{position:relative;width:1520px;padding:100px 70px 70px;border-radius:48px;background:var(--card);border:2px solid rgba(255,255,255,.28);backdrop-filter:blur(16px);box-shadow:0 0 90px rgba(139,92,246,.35)}
+.diamond{position:absolute;left:-26px;top:-26px;width:150px;height:150px;transform:rotate(45deg);border-radius:30px;background:linear-gradient(135deg,var(--vi),var(--cy));display:grid;place-items:center;box-shadow:0 0 50px rgba(34,211,238,.5)}
+.diamond span{transform:rotate(-45deg);font-size:92px;font-weight:900}
+.ititle{font-size:128px;font-weight:900;text-align:center;line-height:1.1;padding-bottom:50px;text-shadow:0 0 40px rgba(139,92,246,.6)}
+.icard hr{border:0;height:2px;background:var(--line);margin-bottom:50px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr)}
+.rule{display:flex;align-items:center;justify-content:center;gap:22px;padding:0 24px;border-left:2px solid var(--line)}
+.rule:first-child{border-left:0}
+.rule b{font-size:110px;line-height:1;color:var(--cy)}
+.rule b.s{font-size:80px}
+.rule span{font-size:32px;line-height:1.2;max-width:230px;opacity:.92}
+/* Вопрос */
+.qs{height:960px;display:flex;flex-direction:column;padding-bottom:22px;position:relative}
+.rlabel{height:40px;text-align:center;font-size:28px;opacity:.8}
+.qmain{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.qtext{font-weight:700;line-height:1.25;text-align:center;max-width:1680px;text-shadow:0 4px 26px rgba(0,0,0,.85)}
+.abox{border-radius:30px;border:2px solid var(--line);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);padding:14px;min-width:760px;min-height:400px;display:grid;place-items:center}
+.abox:not(:has(img))::after{content:attr(data-f);font-size:36px;opacity:.5}
+.abox img{max-width:1100px;max-height:440px;border-radius:20px;display:block}
+.note{height:70px;display:flex;align-items:center;justify-content:center;font-size:30px;text-align:center;color:#bbf7d0;padding:0 40px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px;height:280px}
+.tiles.tf{grid-template-rows:1fr}
+.tile{display:flex;align-items:center;gap:24px;padding:0 34px;border-radius:26px;font-size:40px;font-weight:600;line-height:1.15;background:var(--card);border:2px solid var(--line);backdrop-filter:blur(10px);transition:.3s}
+.tile i{flex:none;width:76px;height:76px;border-radius:20px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:42px;background:linear-gradient(135deg,var(--vi),var(--cy))}
+.tf .tile{justify-content:center;font-size:76px;font-weight:800}
+.tile.correct{background:linear-gradient(135deg,#15803d,#22c55e);border-color:#bbf7d0;box-shadow:0 0 70px rgba(34,197,94,.75);transform:scale(1.02)}
+.tile.correct i{background:rgba(255,255,255,.25)}
+.tile.dim{opacity:.3}
+.foot{height:60px;display:flex;align-items:center;gap:30px;margin-top:20px}
+.segs{flex:1;display:flex;gap:8px}
+.segs div{flex:1;height:14px;border-radius:7px;background:rgba(255,255,255,.18)}
+.segs .done{background:var(--cy)}
+.segs .cur{background:linear-gradient(90deg,var(--vi),var(--cy));box-shadow:0 0 18px var(--cy)}
+#ans{font-size:28px;opacity:.85}
+#tnum{min-width:120px;text-align:center;font-size:44px;font-weight:900;padding:4px 20px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line)}
+#tnum.low{color:#fca5a5;border-color:#ef4444}
+#tbar{position:absolute;left:-64px;right:-64px;bottom:-0px;height:10px;background:rgba(255,255,255,.1)}
+#tfill{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--vi),var(--cy));transition:width .25s linear}
+#tfill.ok{background:#22c55e}
+/* Таблица */
+.stand{height:900px;display:flex;align-items:center;justify-content:center}
+.scard{width:1100px;padding:50px 60px;border-radius:44px;background:var(--card);border:2px solid rgba(255,255,255,.28);backdrop-filter:blur(16px);text-align:center;box-shadow:0 0 90px rgba(34,211,238,.25)}
+.scard h2{font-size:76px;font-weight:900;margin-bottom:26px}
+table{width:100%;border-collapse:collapse;margin-bottom:34px}
+th{font-size:26px;opacity:.6;font-weight:600;padding:8px 14px;text-align:left}
+td{font-size:40px;padding:11px 14px;border-top:1px solid rgba(255,255,255,.12);text-align:left}
+td:first-child,th:first-child{width:110px;text-align:center}
+td:last-child,th:last-child{width:170px;text-align:right}
+tr.top td{color:#fde68a;font-weight:800}
 </style>
 </head>
 <body>
-<div id="app">
-<div class="brand">ТЕХНОМИР <span>БРЕЙН-РИНГ</span></div>
-<button class="sound" id="soundBtn" onclick="toggleSound()">♫ Звук: выкл.</button>
-<div class="view" id="screen">Подключение к игровой комнате…</div>
+<div id="stage">
+  <div id="grid"></div><div id="bgimg"></div>
+  <div id="logo"><span>ТЕХНОМИР БРЕЙН-РИНГ</span></div>
+  <div id="aerr"></div>
+  <div id="net">Нет связи с базой</div>
+  <div id="ctl"><button class="ghost" onclick="toMenu()">⌂ В стартовое меню</button><button class="ghost" onclick="clearPlayers()">🗑 Очистить игроков</button></div>
+  <button id="snd" title="Звук вкл/выкл">🔊</button>
+  <div id="view"></div>
 </div>
+
 <script>
+/* ===================== НАСТРОЙКИ ===================== */
 const DB_URL = "https://quiz-4028e-default-rtdb.europe-west1.firebasedatabase.app";
-const JOIN_URL = "https://clck.ru/3XcttF";
-const QR_DATA = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATgAAAE4CAIAAABAHXg9AAAGeElEQVR4nO3dsa0cNxRAUctQBc7cgfuvRh04cwvrxJFhQqBB4vFK54SCMDO7+y8YPJDz5fP5/AK87dfpBwC+T6gQIFQIECoECBUChAoBQoUAoUKAUCFAqBAgVAgQKgQIFQKECgFChQChQoBQIUCoECBUCBAqBAgVAoQKAUKFgK+nLvTb73+cutRVf/357T//fff5T11n9/ort+87df3bz3Pb7u+4YkWFAKFCgFAhQKgQIFQIECoECBUCjs1RV07NkXadmovuXn/q8556/tfmybsqf2+7rKgQIFQIECoECBUChAoBQoUAoULA9TnqytS+zZVTc9Hb89vbdueiu593ar762t/bLisqBAgVAoQKAUKFAKFCgFAhQKgQMDZHfc3t82Yr5wlPeW2e/BorKgQIFQKECgFChQChQoBQIUCoEGCO+o/6fsVTc91T6uckv8aKCgFChQChQoBQIUCoECBUCBAqBIzNUV+bj03t83zte9h16vlfm+u+xooKAUKFAKFCgFAhQKgQIFQIECoEXJ+jVs6bnTq/t/L/d009T+XvbZcVFQKECgFChQChQoBQIUCoECBUCDg2R63v91u5/b7Tldfmpa/9vq89z21WVAgQKgQIFQKECgFChQChQoBQISD/ftTdueVq/rY7hzx135Xd60/tw5x6r+lr+3Vvfw9WVAgQKgQIFQKECgFChQChQoBQISAzR52a161Uzr+dmgPvuv15Tz3Pqf+/y4oKAUKFAKFCgFAhQKgQIFQIECoEfPl8PldvcHuf5NT+wF2vPc/Kqfnq1PnGu9dZeW3ObEWFAKFCgFAhQKgQIFQIECoECBUCrs9RV+pzxdvz26l9lSu356uVeeyp++6yokKAUCFAqBAgVAgQKgQIFQKECgHHzvXdnY+dmivW34c5NVc89Xu9tm9z5bV9trusqBAgVAgQKgQIFQKECgFChQChQkDm/agrt+eQlX2zK6993qn57SlTz2NFhQChQoBQIUCoECBUCBAqBAgVAo6d6/vavsTXzqGtf95T15m67+51VqZ+XysqBAgVAoQKAUKFAKFCgFAhQKgQcP39qK/tG1z5Uedvu6a+h93rT817p1hRIUCoECBUCBAqBAgVAoQKAUKFgMy5vrtzsFPzsan3lN42NSecmj9P7Y89xYoKAUKFAKFCgFAhQKgQIFQIECoEjO1H/VHPZa2cZ7vrtfN7V177fU+xokKAUCFAqBAgVAgQKgQIFQKECgHX56grt/cZrpiX/j+V7+01p743KyoECBUChAoBQoUAoUKAUCFAqBBwbI5a3wd4ar732ns1V07NJ3+2/bG7z3OKFRUChAoBQoUAoUKAUCFAqBAgVAi4Pkddub3vdPe+lX2er82TT5nan7zy2jzcigoBQoUAoUKAUCFAqBAgVAgQKgR8nX6Af5s6p3dqf+OpuV/lfOOV1+bbK1PfsxUVAoQKAUKFAKFCgFAhQKgQIFQIGDvX97X52Gtzxdv3ndrXuuu1c5tXnOsLCBUKhAoBQoUAoUKAUCFAqBDw3PtRX5tf1fd5nnr+29eZOkd36j2uu6yoECBUCBAqBAgVAoQKAUKFAKFCwPVzfV/bn7myep6p/ZmvzZ+n5qtTXntOKyoECBUChAoBQoUAoUKAUCFAqBBwbD9q3dS5uJX9orvX2TV1zvDt9+Lajwo/EaFCgFAhQKgQIFQIECoECBUCrp/r+5rbc85T9911+zmn9tPennOuvHYusRUVAoQKAUKFAKFCgFAhQKgQIFQIuH6ub+W9l1P7S3evc+r7fG0/6q7KXPoUKyoECBUChAoBQoUAoUKAUCFAqBBwfY668to+z8pc7va8d+o6u9e/bXfO7FxfQKhQIFQIECoECBUChAoBQoWAsTlqxan52NS+1pVT59a+dp36e2JXrKgQIFQIECoECBUChAoBQoUAoUKAOep3vLavcup5Xns/6u59b8+l7UcFhAoFQoUAoUKAUCFAqBAgVAgYm6NOvVdzyqn9litT+yd3z7ldub0vtHL+84oVFQKECgFChQChQoBQIUCoECBUCLg+R516v+VtU/sbd92e35667+3ze1dO7ct1ri8gVCgQKgQIFQKECgFChQChQsCXz+cz/QzAd1hRIUCoECBUCBAqBAgVAoQKAUKFAKFCgFAhQKgQIFQIECoECBUChAoBQoUAoUKAUCFAqBAgVAgQKgQIFQKECgFChYC/AX9cCUtlOPOzAAAAAElFTkSuQmCC";
-const ROUND_CONFIG = {
-  1:{title:"Правда или миф",seconds:20,points:1,rule1:"вопросов в раунде",rule2:"балл за ответ",rule3:"секунд на раздумья",bg:"img/bg-round1.jpg",music:"audio/round1.mp3"},
-  2:{title:"Железная логика",seconds:40,points:2,rule1:"вопросов в раунде",rule2:"балла за ответ",rule3:"секунд на раздумья",bg:"img/bg-round2.jpg",music:"audio/round2.mp3"},
-  3:{title:"ИТ-ассоциации",seconds:30,points:2,rule1:"вопросов в раунде",rule2:"балла за ответ",rule3:"секунд на раздумья",bg:"img/bg-round3.jpg",music:"audio/round3.mp3"},
-  4:{title:"Ва-банк",seconds:45,points:"1–3",rule1:"вопроса в раунде",rule2:"ставка от 1 до 3",rule3:"секунд на раздумья",bg:"img/bg-round4.jpg",music:"audio/round4.mp3"}
+const QR_LINK = "https://clck.ru/3XcttF";
+const INTRO_MS = 3000, REVEAL_MS = 3000;
+
+// Звук: локальные файлы (если файла нет — тихо пропускается)
+const AUDIO = {
+  // НЕОБЯЗАТЕЛЬНО: своя мелодия для отдельного вопроса (номер вопроса с 0: 0–19). Обычно оставьте пустым:
+  // один трек на раунд играет по кругу. Пример: perQuestion: { 3: "audio/q4.mp3" }
+  perQuestion: {},
+  finish: "audio/lobby.mp3",  // музыка на итоговой таблице (по умолчанию тот же файл, что и в лобби; играет один раз)
+  lobby: "audio/lobby.mp3",   // музыка при входе команд по QR (играет один раз)
+  // ГЛАВНОЕ: одна мелодия на раунд. Включается на заставке раунда и играет по кругу до заставки следующего раунда.
+  rounds: ["audio/round1.mp3", "audio/round2.mp3", "audio/round3.mp3", "audio/round4.mp3"],
+  // НЕОБЯЗАТЕЛЬНО: отдельный короткий джингл только на 3 секунды заставки, напр. ["audio/intro1.mp3", ...]. По умолчанию выключено.
+  intros: [],
+  timer: "",                  // "" = встроенное программное «тик-тик» (файл не нужен); или путь, напр. "audio/timer.mp3"
+  correct: "audio/correct.mp3",
+  wrong: "audio/wrong.mp3"
 };
-const AUDIO = {timer:"audio/timer.mp3",correct:"audio/correct.mp3",wrong:"audio/wrong.mp3"};
-const ROUND_RANGES = {1:[0,6],2:[6,11],3:[11,16],4:[16,20]};
-const ROUND_INTRO_MS = 3000, REVEAL_MS = 3000;
-const audioEls={}; let soundOn=false,lastMusic="",lastStatus="",lastQ=-1;
-let state={status:"lobby",qIndex:-1,endTime:0,qType:"abcd",vabank:false};
-let teams={},answers={},transitionBusy=false,localTimer=null;
+// Фоновые картинки: общая подложка и по раундам ('' = использовать общую)
+const BG = { default: "img/bg.jpg", 1: "", 2: "", 3: "", 4: "" };
+// Картинка раунда: появляется на заставке и остаётся фоном весь раунд (вопросы, ответы, таблица). Нет файла — общий фон
+const INTRO_BG = ["img/round1.jpg", "img/round2.jpg", "img/round3.jpg", "img/round4.jpg"];
+const ASSOC = "img/assoc{n}.jpg"; // картинки раунда 3: assoc1.jpg ... assoc5.jpg
+
+const ROUNDS = [
+  { title: "Правда или миф", start: 0, count: 6, type: "tf",
+    rules: [["6", "вопросов в раунде"], ["1", "балл за правильный ответ"], ["20", "секунд на раздумья"]] },
+  { title: "Железная логика", start: 6, count: 5, type: "abcd",
+    rules: [["5", "вопросов в раунде"], ["2", "балла за правильный ответ"], ["40", "секунд на раздумья"]] },
+  { title: "ИТ-ассоциации", start: 11, count: 5, type: "abcd", assoc: true,
+    rules: [["5", "вопросов в раунде"], ["2", "балла за правильный ответ"], ["30", "секунд на раздумья"]] },
+  { title: "Ва-банк", start: 16, count: 4, type: "abcd", vabank: true,
+    rules: [["4", "вопроса в раунде"], ["1–3", "балла: ставка команды, ошибка отнимает ставку"], ["45", "секунд на раздумья"]] }
+];
+
 const questions = [
-        // РАУНД 1. РАЗМИНКА: ПРАВДА ИЛИ МИФ (20 сек, 1 балл)
-        {
-            round: "Раунд 1. Разминка: «Правда или миф» (1 балл)",
-            type: "tf",
-            q: "1. Первым в мире программистом была женщина.",
-            a: ["Правда", "Миф"],
-            c: 0,
-            time: 20,
-            points: 1,
-            vabank: false,
-            note: "Правда — это английский математик Ада Лавлейс."
-        },
-        {
-            round: "Раунд 1. Разминка: «Правда или миф» (1 балл)",
-            type: "tf",
-            q: "2. Символ «@» в России называют «собакой», а в Италии — «улиткой».",
-            a: ["Правда", "Миф"],
-            c: 0,
-            time: 20,
-            points: 1,
-            vabank: false,
-            note: "Правда — в Италии этот символ называется chiocciola (улитка)."
-        },
-        {
-            round: "Раунд 1. Разминка: «Правда или миф» (1 балл)",
-            type: "tf",
-            q: "3. Первый компьютерный вирус создали хакеры в 1990-х, чтобы воровать пароли.",
-            a: ["Правда", "Миф"],
-            c: 1,
-            time: 20,
-            points: 1,
-            vabank: false,
-            note: "Миф — первый вирус Creeper появился в 1970-х годах как безобидный эксперимент."
-        },
-        {
-            round: "Раунд 1. Разминка: «Правда или миф» (1 балл)",
-            type: "tf",
-            q: "4. Клавиатуру QWERTY придумали специально, чтобы люди печатали медленнее.",
-            a: ["Правда", "Миф"],
-            c: 0,
-            time: 20,
-            points: 1,
-            vabank: false,
-            note: "Правда — чтобы рычаги первых печатных машинок не цеплялись друг за друга при быстром наборе."
-        },
-        {
-            round: "Раунд 1. Разминка: «Правда или миф» (1 балл)",
-            type: "tf",
-            q: "5. Название компании Google произошло от искаженного слова «гугол» — числа со ста нулями.",
-            a: ["Правда", "Миф"],
-            c: 0,
-            time: 20,
-            points: 1,
-            vabank: false,
-            note: "Правда — основатели допустили ошибку при регистрации домена."
-        },
-        {
-            round: "Раунд 1. Разминка: «Правда или миф» (1 балл)",
-            type: "tf",
-            q: "6. Весь интернет физически весит примерно как одна спелая клубника.",
-            a: ["Правда", "Миф"],
-            c: 0,
-            time: 20,
-            points: 1,
-            vabank: false,
-            note: "Правда — совокупная масса всех электронов, обеспечивающих работу сети, составляет около 50 граммов."
-        },
+  // РАУНД 1. ПРАВДА ИЛИ МИФ (20 сек, 1 балл)
+  { type: "tf", q: "1. Первым в мире программистом была женщина.", a: ["Правда", "Миф"], c: 0, time: 20, points: 1, vabank: false, note: "Правда — это английский математик Ада Лавлейс." },
+  { type: "tf", q: "2. Символ «@» в России называют «собакой», а в Италии — «улиткой».", a: ["Правда", "Миф"], c: 0, time: 20, points: 1, vabank: false, note: "Правда — в Италии этот символ называется chiocciola (улитка)." },
+  { type: "tf", q: "3. Первый компьютерный вирус создали хакеры в 1990-х, чтобы воровать пароли.", a: ["Правда", "Миф"], c: 1, time: 20, points: 1, vabank: false, note: "Миф — первый вирус Creeper появился в 1970-х годах как безобидный эксперимент." },
+  { type: "tf", q: "4. Клавиатуру QWERTY придумали специально, чтобы люди печатали медленнее.", a: ["Правда", "Миф"], c: 0, time: 20, points: 1, vabank: false, note: "Правда — чтобы рычаги первых печатных машинок не цеплялись друг за друга при быстром наборе." },
+  { type: "tf", q: "5. Название компании Google произошло от искаженного слова «гугол» — числа со ста нулями.", a: ["Правда", "Миф"], c: 0, time: 20, points: 1, vabank: false, note: "Правда — основатели допустили ошибку при регистрации домена." },
+  { type: "tf", q: "6. Весь интернет физически весит примерно как одна спелая клубника.", a: ["Правда", "Миф"], c: 0, time: 20, points: 1, vabank: false, note: "Правда — совокупная масса всех электронов, обеспечивающих работу сети, составляет около 50 граммов." },
+  // РАУНД 2. ЖЕЛЕЗНАЯ ЛОГИКА (40 сек, 2 балла)
+  { type: "abcd", q: "1. Что объединяет старый виниловый проигрыватель, лазерный CD-диск и современный жесткий диск (HDD)?", a: ["А. Внутри каждого есть лазерный луч", "Б. Информация считывается с вращающегося круга", "В. Они боятся сильных магнитов", "Г. Они работают только при подключении к интернету"], c: 1, time: 40, points: 2, vabank: false, note: "Во всех этих устройствах носитель информации представляет собой вращающийся диск." },
+  { type: "abcd", q: "2. Расшифруйте слово, зная, что каждая буква заменена на следующую за ней в русском алфавите: Й О Х П С Н Б У Й Л Б", a: ["А. ПРОГРАММИСТ", "Б. ИНФОРМАТИКА", "В. КЛАВИАТУРА", "Г. КРИПТОГРАФИЯ"], c: 1, time: 40, points: 2, vabank: false, note: "Если сдвинуть каждую букву на одну назад по алфавиту, получится слово ИНФОРМАТИКА." },
+  { type: "abcd", q: "3. В какой системе счисления справедливо равенство 2 + 2 = 11?", a: ["А. В двоичной", "Б. В троичной", "В. В четверичной", "Г. В восьмеричной"], c: 1, time: 40, points: 2, vabank: false, note: "Число 4 в троичной системе счисления записывается как 11 (1*3 + 1)." },
+  { type: "abcd", q: "4. Какой элемент в этом ряду лишний по смыслу?", a: ["А. Python", "Б. Pascal", "В. Linux", "Г. C++"], c: 2, time: 40, points: 2, vabank: false, note: "Linux — это операционная система, а всё остальное — языки программирования." },
+  { type: "abcd", q: "5. У программиста 3 ящика: «Яблоки», «Апельсины» и «Яблоки и апельсины». Все таблички перепутаны. Из какого ящика нужно достать всего один фрукт не глядя, чтобы точно определить содержимое всех трех?", a: ["А. Из ящика «Яблоки»", "Б. Из ящика «Апельсины»", "В. Из ящика «Яблоки и апельсины»", "Г. Одного фрукта точно не хватит"], c: 2, time: 40, points: 2, vabank: false, note: "Так как табличка врет, в ящике «Яблоки и апельсины» лежат фрукты только одного вида. Достаем один и методом исключения определяем остальные." },
+  // РАУНД 3. ИТ-АССОЦИАЦИИ (30 сек, 2 балла). Текст q на экране не показывается — только картинка.
+  { type: "abcd", q: "1. Гараж — Надкушенный фрукт — Черный свитер", a: ["А. Билл Гейтс", "Б. Стив Джобс", "В. Илон Маск", "Г. Павел Дуров"], c: 1, time: 30, points: 2, vabank: false, note: "Это Стив Джобс — основатель компании Apple." },
+  { type: "abcd", q: "2. Синий экран — Окно — Скрепка-помощник", a: ["А. macOS", "Б. Android", "В. Windows", "Г. Linux"], c: 2, time: 30, points: 2, vabank: false, note: "Операционная система Windows (синий экран смерти и знаменитый помощник Скрепыш)." },
+  { type: "abcd", q: "3. Пингвин — Открытый код — Черный экран (терминал)", a: ["А. Linux", "Б. Windows", "В. iOS", "Г. MS-DOS"], c: 0, time: 30, points: 2, vabank: false, note: "Операционная система Linux и её талисман пингвин Tux." },
+  { type: "abcd", q: "4. Два цвета — Ноль и единица — Язык машин", a: ["А. Азбука Морзе", "Б. Двоичный код", "В. QR-код", "Г. Шифр Цезаря"], c: 1, time: 30, points: 2, vabank: false, note: "Двоичный код — основа представления данных в компьютерах." },
+  { type: "abcd", q: "5. Кот — Паутина — Письмо без марки", a: ["А. Социальная сеть", "Б. Мессенджер", "В. Электронная почта", "Г. Поисковая система"], c: 2, time: 30, points: 2, vabank: false, note: "Электронная почта (символ @ «собака», который в некоторых странах называют котом)." },
+  // РАУНД 4. ВА-БАНК (45 сек, ставка 1–3)
+  { type: "abcd", q: "1. Как называется метод взлома, при котором хакеры не трогают программы, а обманом заставляют самого человека выдать пароль или перевести деньги?", a: ["А. Социальная инженерия", "Б. Брутфорс", "В. DDoS-атака", "Г. Шифрование"], c: 0, time: 45, points: 0, vabank: true, note: "Социальная инженерия — манипулирование людьми для получения конфиденциальных данных." },
+  { type: "abcd", q: "2. В 1947 году инженеры Гарварда нашли причину сбоя компьютера Mark II и вклеили её в журнал с подписью «Первый реальный случай обнаружения жучка». Что это было?", a: ["А. Перегоревшая лампочка", "Б. Обычный мотылек", "В. Кусочек фольги от жвачки", "Г. Застрявшая перфокарта"], c: 1, time: 45, points: 0, vabank: true, note: "Обычный мотылек застрял между контактами реле — отсюда пошло слово «баг» (bug — жук)." },
+  { type: "abcd", q: "3. В телефонном справочнике 1000 страниц по алфавиту. За сколько максимальных открытий книги можно гарантированно найти нужную фамилию, каждый раз деля оставшуюся часть книги пополам?", a: ["А. За 10", "Б. За 50", "В. За 100", "Г. За 500"], c: 0, time: 45, points: 0, vabank: true, note: "За 10 шагов (2 в 10 степени = 1024). Это алгоритм бинарного поиска." },
+  { type: "abcd", q: "4. Как называется тест, придуманный в 1950 году, чтобы проверить, может ли искусственный интеллект общаться в чате так, чтобы человек не понял, что перед ним машина?", a: ["А. Тест Бэббиджа", "Б. Тест Маска", "В. Тест Тьюринга", "Г. Тест Касперского"], c: 2, time: 45, points: 0, vabank: true, note: "Тест Тьюринга — предложен английским математиком Аланом Тьюрингом." }
+];
 
-        // РАУНД 2. ЖЕЛЕЗНАЯ ЛОГИКА (40 сек, 2 балла)
-        {
-            round: "Раунд 2. Железная логика (2 балла)",
-            type: "abcd",
-            q: "1. Что объединяет старый виниловый проигрыватель, лазерный CD-диск и современный жесткий диск (HDD)?",
-            a: [
-                "А. Внутри каждого есть лазерный луч",
-                "Б. Информация считывается с вращающегося круга",
-                "В. Они боятся сильных магнитов",
-                "Г. Они работают только при подключении к интернету"
-            ],
-            c: 1,
-            time: 40,
-            points: 2,
-            vabank: false,
-            note: "Во всех этих устройствах носитель информации представляет собой вращающийся диск."
-        },
-        {
-            round: "Раунд 2. Железная логика (2 балла)",
-            type: "abcd",
-            q: "2. Расшифруйте слово, зная, что каждая буква заменена на следующую за ней в русском алфавите: Й О Х П С Н Б У Й Л Б",
-            a: ["А. ПРОГРАММИСТ", "Б. ИНФОРМАТИКА", "В. КЛАВИАТУРА", "Г. КРИПТОГРАФИЯ"],
-            c: 1,
-            time: 40,
-            points: 2,
-            vabank: false,
-            note: "Если сдвинуть каждую букву на одну назад по алфавиту, получится слово ИНФОРМАТИКА."
-        },
-        {
-            round: "Раунд 2. Железная логика (2 балла)",
-            type: "abcd",
-            q: "3. В какой системе счисления справедливо равенство 2 + 2 = 11?",
-            a: ["А. В двоичной", "Б. В троичной", "В. В четверичной", "Г. В восьмеричной"],
-            c: 1,
-            time: 40,
-            points: 2,
-            vabank: false,
-            note: "Число 4 в троичной системе счисления записывается как 11 (1*3 + 1)."
-        },
-        {
-            round: "Раунд 2. Железная логика (2 балла)",
-            type: "abcd",
-            q: "4. Какой элемент в этом ряду лишний по смыслу?",
-            a: ["А. Python", "Б. Pascal", "В. Linux", "Г. C++"],
-            c: 2,
-            time: 40,
-            points: 2,
-            vabank: false,
-            note: "Linux — это операционная система, а всё остальное — языки программирования."
-        },
-        {
-            round: "Раунд 2. Железная логика (2 балла)",
-            type: "abcd",
-            q: "5. У программиста 3 ящика: «Яблоки», «Апельсины» и «Яблоки и апельсины». Все таблички перепутаны. Из какого ящика нужно достать всего один фрукт не глядя, чтобы точно определить содержимое всех трех?",
-            a: [
-                "А. Из ящика «Яблоки»",
-                "Б. Из ящика «Апельсины»",
-                "В. Из ящика «Яблоки и апельсины»",
-                "Г. Одного фрукта точно не хватит"
-            ],
-            c: 2,
-            time: 40,
-            points: 2,
-            vabank: false,
-            note: "Так как табличка врет, в ящике «Яблоки и апельсины» лежат фрукты только одного вида. Достаем один и методом исключения определяем остальные."
-        },
+/* ===================== QR-ГЕНЕРАТОР (чистый JS, байтовый режим, ECC M, версии 1–6) ===================== */
+function makeQR(text) {
+  const data = Array.from(new TextEncoder().encode(text));
+  const EC = [10, 16, 26, 18, 24, 16], NB = [1, 1, 1, 2, 2, 4];
+  const EXP = [], LOG = [];
+  for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; }
+  const mul = (a, b) => a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0;
+  // число кодовых слов: v1=26, v2=44, v3=70, v4=100, v5=134, v6=172
+  const RAW = [26, 44, 70, 100, 134, 172];
+  let ver = 0;
+  while (ver < 6 && (RAW[ver] - EC[ver] * NB[ver]) * 8 < 12 + data.length * 8) ver++;
+  if (ver >= 6) throw new Error("Ссылка слишком длинная для встроенного QR");
+  const V = ver + 1, S = V * 4 + 17, dataCap = RAW[ver] - EC[ver] * NB[ver];
+  // биты данных
+  const bits = [];
+  const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  put(4, 4); put(data.length, 8); data.forEach(b => put(b, 8));
+  put(0, Math.min(4, dataCap * 8 - bits.length));
+  while (bits.length % 8) bits.push(0);
+  for (let p = 0xEC; bits.length < dataCap * 8; p ^= 0xEC ^ 0x11) put(p, 8);
+  const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(""), 2));
+  // Рид-Соломон
+  let g = [1];
+  for (let i = 0; i < EC[ver]; i++) { const n = new Array(g.length + 1).fill(0); g.forEach((c, j) => { n[j] ^= c; n[j + 1] ^= mul(c, EXP[i]); }); g = n; }
+  const nb = NB[ver], shortLen = Math.floor(RAW[ver] / nb), numShort = nb - RAW[ver] % nb;
+  const blocks = []; let off = 0;
+  for (let b = 0; b < nb; b++) {
+    const len = shortLen - EC[ver] + (b < numShort ? 0 : 1);
+    const d = cw.slice(off, off + len); off += len;
+    const res = new Array(EC[ver]).fill(0);
+    d.forEach(x => { const f = x ^ res.shift(); res.push(0); for (let i = 0; i < res.length; i++) res[i] ^= mul(g[i + 1], f); });
+    blocks.push({ d, e: res });
+  }
+  const out = [];
+  for (let i = 0; i < shortLen - EC[ver] + 1; i++) blocks.forEach(b => { if (i < b.d.length) out.push(b.d[i]); });
+  for (let i = 0; i < EC[ver]; i++) blocks.forEach(b => out.push(b.e[i]));
+  // матрица
+  const M = Array.from({ length: S }, () => new Array(S).fill(false));
+  const F = Array.from({ length: S }, () => new Array(S).fill(false));
+  const setFn = (x, y, d) => { if (x >= 0 && y >= 0 && x < S && y < S) { M[y][x] = d; F[y][x] = true; } };
+  for (let i = 0; i < S; i++) { setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0); }
+  [[3, 3], [S - 4, 3], [3, S - 4]].forEach(([cx, cy]) => {
+    for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)); setFn(cx + dx, cy + dy, d !== 2 && d !== 4); }
+  });
+  if (V > 1) { const p = [6, S - 7]; p.forEach((ax, i) => p.forEach((ay, j) => {
+    if ((i === 0 && j === 0) || (i === 0 && j === 1) || (i === 1 && j === 0)) return;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setFn(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+  })); }
+  const mask = 0;
+  let rem = mask; for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+  const fb = ((mask << 10) | rem) ^ 0x5412, bit = i => ((fb >>> i) & 1) !== 0;
+  for (let i = 0; i <= 5; i++) setFn(8, i, bit(i));
+  setFn(8, 7, bit(6)); setFn(8, 8, bit(7)); setFn(7, 8, bit(8));
+  for (let i = 9; i < 15; i++) setFn(14 - i, 8, bit(i));
+  for (let i = 0; i < 8; i++) setFn(S - 1 - i, 8, bit(i));
+  for (let i = 8; i < 15; i++) setFn(8, S - 15 + i, bit(i));
+  setFn(8, S - 8, true);
+  // данные зигзагом
+  let k = 0;
+  for (let right = S - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let v = 0; v < S; v++) for (let j = 0; j < 2; j++) {
+      const x = right - j, y = ((right + 1) & 2) === 0 ? S - 1 - v : v;
+      if (!F[y][x] && k < out.length * 8) { M[y][x] = ((out[k >>> 3] >>> (7 - (k & 7))) & 1) !== 0; k++; }
+      if (!F[y][x] && (x + y) % 2 === 0) M[y][x] = !M[y][x];
+    }
+  }
+  return M;
+}
+function drawQR(canvas, text) {
+  const M = makeQR(text), n = M.length, q = 2, px = Math.floor(canvas.width / (n + q * 2));
+  const off = Math.floor((canvas.width - px * n) / 2), c = canvas.getContext("2d");
+  c.fillStyle = "#fff"; c.fillRect(0, 0, canvas.width, canvas.height);
+  c.fillStyle = "#0b0b1e";
+  M.forEach((row, y) => row.forEach((d, x) => { if (d) c.fillRect(off + x * px, off + y * px, px, px); }));
+}
 
-        // РАУНД 3. ИТ-АССОЦИАЦИИ (30 сек, 2 балла)
-        {
-            round: "Раунд 3. ИТ-ассоциации: «Пойми меня» (2 балла)",
-            type: "abcd",
-            q: "1. Гараж — Надкушенный фрукт — Черный свитер",
-            a: ["А. Билл Гейтс", "Б. Стив Джобс", "В. Илон Маск", "Г. Павел Дуров"],
-            c: 1,
-            time: 30,
-            points: 2,
-            vabank: false,
-            note: "Это Стив Джобс — основатель компании Apple."
-        },
-        {
-            round: "Раунд 3. ИТ-ассоциации: «Пойми меня» (2 балла)",
-            type: "abcd",
-            q: "2. Синий экран — Окно — Скрепка-помощник",
-            a: ["А. macOS", "Б. Android", "В. Windows", "Г. Linux"],
-            c: 2,
-            time: 30,
-            points: 2,
-            vabank: false,
-            note: "Операционная система Windows (синий экран смерти и знаменитый помощник Скрепыш)."
-        },
-        {
-            round: "Раунд 3. ИТ-ассоциации: «Пойми меня» (2 балла)",
-            type: "abcd",
-            q: "3. Пингвин — Открытый код — Черный экран (терминал)",
-            a: ["А. Linux", "Б. Windows", "В. iOS", "Г. MS-DOS"],
-            c: 0,
-            time: 30,
-            points: 2,
-            vabank: false,
-            note: "Операционная система Linux и её талисман пингвин Tux."
-        },
-        {
-            round: "Раунд 3. ИТ-ассоциации: «Пойми меня» (2 балла)",
-            type: "abcd",
-            q: "4. Два цвета — Ноль и единица — Язык машин",
-            a: ["А. Азбука Морзе", "Б. Двоичный код", "В. QR-код", "Г. Шифр Цезаря"],
-            c: 1,
-            time: 30,
-            points: 2,
-            vabank: false,
-            note: "Двоичный код — основа представления данных в компьютерах."
-        },
-        {
-            round: "Раунд 3. ИТ-ассоциации: «Пойми меня» (2 балла)",
-            type: "abcd",
-            q: "5. Кот — Паутина — Письмо без марки",
-            a: ["А. Социальная сеть", "Б. Мессенджер", "В. Электронная почта", "Г. Поисковая система"],
-            c: 2,
-            time: 30,
-            points: 2,
-            vabank: false,
-            note: "Электронная почта (символ @ «собака», который в некоторых странах называют котом)."
-        },
+/* ===================== СОСТОЯНИЕ ===================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const strip = s => s.replace(/^[А-Г]\.\s*/, "");
+const roundOf = i => ROUNDS.findIndex(r => i >= r.start && i < r.start + r.count);
+const LET = ["А", "Б", "В", "Г"];
 
-        // РАУНД 4. СУПЕРИГРА ВА-БАНК (45 сек, ставка от 1 до 3 баллов)
-        {
-            round: "Раунд 4. Суперигра «ВА-БАНК» (Ставка от 1 до 3 баллов!)",
-            type: "abcd",
-            q: "1. Как называется метод взлома, при котором хакеры не трогают программы, а обманом заставляют самого человека выдать пароль или перевести деньги?",
-            a: ["А. Социальная инженерия", "Б. Брутфорс", "В. DDoS-атака", "Г. Шифрование"],
-            c: 0,
-            time: 45,
-            points: 0,
-            vabank: true,
-            note: "Социальная инженерия — манипулирование людьми для получения конфиденциальных данных."
-        },
-        {
-            round: "Раунд 4. Суперигра «ВА-БАНК» (Ставка от 1 до 3 баллов!)",
-            type: "abcd",
-            q: "2. В 1947 году инженеры Гарварда нашли причину сбоя компьютера Mark II и вклеили её в журнал с подписью «Первый реальный случай обнаружения жучка». Что это было?",
-            a: ["А. Перегоревшая лампочка", "Б. Обычный мотылек", "В. Кусочек фольги от жвачки", "Г. Застрявшая перфокарта"],
-            c: 1,
-            time: 45,
-            points: 0,
-            vabank: true,
-            note: "Обычный мотылек застрял между контактами реле — отсюда пошло слово «баг» (bug — жук)."
-        },
-        {
-            round: "Раунд 4. Суперигра «ВА-БАНК» (Ставка от 1 до 3 баллов!)",
-            type: "abcd",
-            q: "3. В телефонном справочнике 1000 страниц по алфавиту. За сколько максимальных открытий книги можно гарантированно найти нужную фамилию, каждый раз деля оставшуюся часть книги пополам?",
-            a: ["А. За 10", "Б. За 50", "В. За 100", "Г. За 500"],
-            c: 0,
-            time: 45,
-            points: 0,
-            vabank: true,
-            note: "За 10 шагов (2 в 10 степени = 1024). Это алгоритм бинарного поиска."
-        },
-        {
-            round: "Раунд 4. Суперигра «ВА-БАНК» (Ставка от 1 до 3 баллов!)",
-            type: "abcd",
-            q: "4. Как называется тест, придуманный в 1950 году, чтобы проверить, может ли искусственный интеллект общаться в чате так, чтобы человек не понял, что перед ним машина?",
-            a: ["А. Тест Бэббиджа", "Б. Тест Маска", "В. Тест Тьюринга", "Г. Тест Касперского"],
-            c: 2,
-            time: 45,
-            points: 0,
-            vabank: true,
-            note: "Тест Тьюринга — предложен английским математиком Аланом Тьюрингом."
-        }
-    ];
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function db(path,method="GET",value){const r=await fetch(`${DB_URL}/${path}.json`,{method,headers:{"Content-Type":"application/json"},body:method==="GET"?undefined:JSON.stringify(value),cache:"no-store"});if(!r.ok)throw new Error(`Firebase HTTP ${r.status}`);return r.status===204?null:r.json();}
-async function syncData(){
- try{const data=await db("");if(!data)return;
-  const incoming=data.state||state;
-  const changed=incoming.status!==state.status||incoming.qIndex!==state.qIndex;
-  state=incoming;teams=data.teams||{};answers=data.answers||{};
-  if(changed){transitionBusy=false;localTimer=null;handleStateChange();}
-  checkAllAnswered();render();
- }catch(e){document.getElementById("screen").innerHTML=`<div class="error">Нет связи с игровой базой данных.<br><small>${esc(e.message)}</small></div>`;}
+let state = { status: "lobby", qIndex: -1, endTime: 0, qType: "abcd", vabank: false, round: 0 };
+let stateLoaded = false;
+let teams = {}, answers = {}, isRevealing = false, writes = 0, viewKey = "", autoKey = "", teamSig = "";
+
+function put(path, val) {
+  writes++;
+  return fetch(`${DB_URL}/${path}.json`, { method: "PUT", body: JSON.stringify(val) })
+    .catch(() => {}).finally(() => { writes++; });
 }
-function handleStateChange(){
- if(state.status==="question"&&state.qIndex!==lastQ){lastQ=state.qIndex;playRoundMusic(questions[state.qIndex]);}
- if(state.status==="reveal"){playRevealSound();}
- if(state.status==="lobby"||state.status==="leaderboard"||state.status==="finish")stopMusic();
+function setState(s) { state = s; put("state", s); render(); }
+
+async function syncData() {
+  const w = writes;
+  try {
+    const d = await (await fetch(`${DB_URL}/.json`)).json();
+    if (w !== writes) return; // за время запроса мы сами писали в базу — данные устарели
+    if (!stateLoaded) { stateLoaded = true; state = { status: "lobby", qIndex: -1, endTime: 0, qType: "abcd", vabank: false, round: 0 }; put("state", state); } // экран всегда открывается в стартовом меню и сам ведёт состояние
+    teams = (d && d.teams) || {};
+    answers = (d && d.answers) || {};
+    $("#net").style.display = "none";
+    checkAll();
+    render();
+  } catch (e) { $("#net").style.display = "block"; }
 }
-function roundOf(idx){if(idx<6)return 1;if(idx<11)return 2;if(idx<16)return 3;return 4;}
-function roundQuestionCount(r){const [a,b]=ROUND_RANGES[r];return b-a;}
-async function writeState(next){state=next;render();await db("state","PUT",next);}
-async function startRound(r){
- const [first]=ROUND_RANGES[r];
- await writeState({status:"intro",qIndex:first-1,round:r,introEndTime:Date.now()+ROUND_INTRO_MS,qType:"abcd",vabank:false});
+
+/* ===================== ЗВУК ===================== */
+let muted = false, wantMusic = false;
+const music = new Audio(); music.loop = true; music.volume = 0.8;
+const lobbyA = new Audio(AUDIO.lobby); lobbyA.volume = 0.5;
+let lobbyDone = false;
+lobbyA.onended = () => { lobbyDone = true; };
+function lobbyMusic(on, src) {
+  if (!on) { lobbyA.pause(); return; }
+  if (src && !lobbyA.src.endsWith(src)) lobbyA.src = src;
+  lobbyDone = false; lobbyA.currentTime = 0; lobbyA.play().catch(() => {});
 }
-async function startQuestion(idx){
- if(idx>=questions.length){await writeState({status:"finish",qIndex:idx,round:4,endTime:0});return;}
- const q=questions[idx],r=roundOf(idx);
- await writeState({status:"question",qIndex:idx,round:r,endTime:Date.now()+q.time*1000,qType:q.type,vabank:q.vabank||false});
+const tickA = new Audio(AUDIO.timer || ""); tickA.loop = true;
+function showAerr(t) { const el = $("#aerr"); el.textContent = t; el.style.display = "block"; }
+function playMusic() {
+  music.play().catch(e => { if (e && e.name === "NotAllowedError") showAerr("Браузер заблокировал звук — кликните по экрану"); });
 }
-async function revealAnswer(){
- if(state.status!=="question"||transitionBusy)return;transitionBusy=true;
- const idx=state.qIndex,q=questions[idx],qAnswers=answers[idx]||{};
- const updates={};
- for(const [tid,t] of Object.entries(teams)){
-  const ans=qAnswers[tid];if(!ans)continue;
-  let score=Number(t.score)||0;
-  if(q.vabank){const bet=Math.min(3,Math.max(1,Number(ans.bet)||1));score+=ans.choice===q.c?bet:-bet;}
-  else if(ans.choice===q.c)score+=q.points;
-  updates[`teams/${tid}/score`]=score;
- }
- try{
-  if(Object.keys(updates).length)await db(".","PATCH",updates);
-  const next={...state,status:"reveal",revealEndTime:Date.now()+REVEAL_MS,scored:true};
-  await writeState(next);playRevealSound();
- }catch(e){transitionBusy=false;console.error(e);}
+music.onplaying = () => { $("#aerr").style.display = "none"; };
+let musicFallback = "";
+music.onerror = () => {
+  if (musicFallback) { const f = musicFallback; musicFallback = ""; music.src = f; playMusic(); return; }
+  showAerr("Не найден или не читается аудиофайл: " + decodeURI(music.src.split("/").slice(-2).join("/")));
+};
+function startMusic(src, fallback) {
+  if (!src) return;
+  wantMusic = true;
+  musicFallback = fallback || "";
+  if (!music.src.endsWith(src)) { music.src = src; playMusic(); }
+  else if (music.paused) playMusic();
 }
-function checkAllAnswered(){
- if(state.status!=="question"||transitionBusy)return;
- const ids=Object.keys(teams),got=answers[state.qIndex]||{};
- if(ids.length>0&&ids.every(id=>got[id]!==undefined))revealAnswer();
+// Программное «тик-тик» (Web Audio, без файлов)
+let ac = null, lastTick = -1;
+function beep(freq) {
+  if (muted) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === "suspended") ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = "square"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.07);
+  } catch (e) {}
 }
-async function afterReveal(){
- if(state.status!=="reveal"||transitionBusy)return;transitionBusy=true;
- const idx=state.qIndex,r=roundOf(idx),end=ROUND_RANGES[r][1];
- try{if(idx+1<end)await startQuestion(idx+1);else await writeState({status:"leaderboard",qIndex:idx,round:r,endTime:0});}
- finally{transitionBusy=false;}
+function stopMusic() { wantMusic = false; music.pause(); }
+function playTick() { if (AUDIO.timer && tickA.paused) tickA.play().catch(() => {}); }
+function stopTick() { if (!tickA.paused) { tickA.pause(); tickA.currentTime = 0; } }
+function sfx(src) { if (muted) return; const a = new Audio(src); a.play().catch(() => {}); }
+$("#snd").onclick = () => {
+  muted = !muted; music.muted = muted; tickA.muted = muted; lobbyA.muted = muted;
+  $("#snd").textContent = muted ? "🔇" : "🔊";
+  if (!muted && wantMusic && music.paused) playMusic();
+};
+document.addEventListener("click", () => {
+  if ((state.status === "lobby" || state.status === "finish") && !lobbyDone && lobbyA.paused && !muted) lobbyA.play().catch(() => {});
+  if (wantMusic && music.paused && !muted) playMusic(); });
+
+/* ===================== ХОД ИГРЫ ===================== */
+async function startGame() {
+  const jobs = [put("answers", null)];
+  answers = {};
+  Object.keys(teams).forEach(id => { teams[id].score = 0; jobs.push(put(`teams/${id}/score`, 0)); });
+  await Promise.all(jobs);
+  startIntro(0);
 }
-async function continueGame(){
- if(state.status!=="leaderboard")return;
- if(state.round>=4)await writeState({status:"finish",qIndex:questions.length,round:4,endTime:0});
- else await startRound(state.round+1);
+function toMenu() {
+  if (state.status !== "lobby" && !confirm("Вернуться в стартовое меню? Игра будет прервана (команды сохранятся, баллы обнулятся при новом старте).")) return;
+  isRevealing = false; autoKey = ""; viewKey = ""; stopTick();
+  setState({ status: "lobby", qIndex: -1, endTime: 0, qType: "abcd", vabank: false, round: 0 });
 }
-async function resetGame(){
- if(!confirm("Сбросить команды, ответы и начать заново?"))return;
- transitionBusy=false;lastQ=-1;await db("","PUT",{state:{status:"lobby",qIndex:-1,endTime:0,qType:"abcd",vabank:false},teams:null,answers:null});await syncData();
+async function clearPlayers() {
+  if (!confirm("Удалить всех игроков и их ответы из базы?")) return;
+  isRevealing = false; autoKey = ""; viewKey = ""; stopTick();
+  const st = { status: "lobby", qIndex: -1, endTime: 0, qType: "abcd", vabank: false, round: 0 };
+  state = st; teams = {}; answers = {}; render();
+  await Promise.all([put("teams", null), put("answers", null), put("state", st)]);
+  syncData();
 }
-function updateClock(){
- if(state.status==="intro"){
-  if(Date.now()>=state.introEndTime&&!transitionBusy){transitionBusy=true;startQuestion(state.qIndex+1).finally(()=>transitionBusy=false);}
- }
- if(state.status==="question"){
-  const left=Math.max(0,Math.ceil((state.endTime-Date.now())/1000));
-  const el=document.getElementById("timer");if(el){el.textContent=`${left}с`;el.classList.toggle("low",left<=8);}
-  if(left===0)revealAnswer();
-  if(soundOn&&left>0&&left<=10&&Math.floor((state.endTime-Date.now())/1000)!==localTimer){localTimer=Math.floor((state.endTime-Date.now())/1000);playAudio(AUDIO.timer,false);}
- }
- if(state.status==="reveal"&&Date.now()>=Number(state.revealEndTime||0)&&!transitionBusy)afterReveal();
- if(state.status==="intro"){const el=document.getElementById("intro-count");if(el)el.textContent=Math.max(0,Math.ceil((state.introEndTime-Date.now())/1000));}
+function startIntro(r) {
+  isRevealing = false;
+  const R = ROUNDS[r];
+  setState({ status: "intro", qIndex: R.start, endTime: 0, qType: R.type, vabank: !!R.vabank, round: r + 1 });
 }
-function playAudio(src,loop=false){if(!soundOn)return;try{const a=new Audio(src);a.loop=loop;a.volume=.35;a.play().catch(()=>{});return a;}catch(e){}}
-let music=null;
-function playRoundMusic(q){const r=roundOf(state.qIndex),src=ROUND_CONFIG[r].music;if(!soundOn||src===lastMusic)return;stopMusic();lastMusic=src;try{music=new Audio(src);music.loop=true;music.volume=.2;music.play().catch(()=>{});}catch(e){}}
-function stopMusic(){if(music){music.pause();music.currentTime=0;music=null;}lastMusic="";}
-function playRevealSound(){if(!soundOn)return;const q=questions[state.qIndex],got=answers[state.qIndex]||{};const vals=Object.values(got).filter(Boolean);const correct=vals.filter(a=>a.choice===q.c).length;const wrong=vals.length-correct;playAudio(correct>=wrong?AUDIO.correct:AUDIO.wrong);}
-function toggleSound(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"♫ Звук: вкл.":"♫ Звук: выкл.";if(!soundOn)stopMusic();else if(state.status==="question")playRoundMusic(questions[state.qIndex]);}
-function renderLobby(){
- const list=Object.entries(teams).map(([id,t],i)=>`<div class="team-chip"><span class="team-icon">${i+1}</span>${esc(t.name)}</div>`).join("");
- return `<div class="lobby"><div class="qr-side"><div class="qr-card"><img src="${QR_DATA}" alt="QR-код для входа"></div><div class="scan">Отсканируйте QR камерой смартфона</div><div class="url">${JOIN_URL}</div></div><div class="lobby-right"><div class="eyebrow">Интеллектуальная битва начинается</div><h1 class="lobby-title">ПОДКЛЮЧАЙТЕСЬ<br>К ИГРЕ</h1><div class="team-grid">${list||'<div class="empty">Ожидаем подключения команд…</div>'}</div><div style="font-size:16px;color:#b9c3e3">${Object.keys(teams).length} команд(ы) в комнате</div><button class="primary" onclick="startRound(1)" ${Object.keys(teams).length?"":"disabled"}>НАЧАТЬ ИГРУ</button><button class="small-action" onclick="resetGame()">Очистить комнату</button></div></div>`;
+function startQuestion(idx) {
+  isRevealing = false;
+  const q = questions[idx];
+  setState({ status: "question", qIndex: idx, endTime: Date.now() + q.time * 1000, qType: q.type, vabank: q.vabank, round: roundOf(idx) + 1 });
 }
-function renderIntro(){
- const r=state.round||roundOf(state.qIndex+1),cfg=ROUND_CONFIG[r],count=roundQuestionCount(r);
- return `<div class="round-intro"><div class="intro-card panel"><div class="round-diamond"><b>${r}</b></div><div class="intro-kicker">Раунд ${r} · Техномир брейн-ринг</div><h1 class="intro-title">${cfg.title}</h1><div class="intro-rule"></div><div class="rule-grid"><div class="rule-item"><div class="rule-num">${count}</div><div class="rule-text">${cfg.rule1}</div></div><div class="rule-item"><div class="rule-num">${cfg.points}</div><div class="rule-text">${cfg.rule2}</div></div><div class="rule-item"><div class="rule-num">${cfg.seconds}</div><div class="rule-text">${cfg.rule3}</div></div></div><div style="margin-top:4vh;color:#c2cbea;font-size:17px">Начинаем через <b id="intro-count">3</b>…</div></div></div>`;
+async function revealAnswer() {
+  if (state.status !== "question" || isRevealing) return;
+  isRevealing = true; stopTick();
+  const idx = state.qIndex, q = questions[idx], qa = answers[idx] || {};
+  let anyRight = false;
+  const jobs = [];
+  for (const tid of Object.keys(teams)) {
+    const ans = qa[tid]; if (ans === undefined || ans === null) continue;
+    let sc = teams[tid].score || 0;
+    const right = ans.choice === q.c;
+    if (right) anyRight = true;
+    if (q.vabank) sc += right ? (ans.bet || 1) : -(ans.bet || 1);
+    else if (right) sc += q.points;
+    teams[tid].score = sc;
+    jobs.push(put(`teams/${tid}/score`, sc));
+  }
+  await Promise.all(jobs);
+  sfx(anyRight ? AUDIO.correct : AUDIO.wrong);
+  setState({ ...state, status: "reveal" });
 }
-function renderQuestion(){
- const q=questions[state.qIndex],r=roundOf(state.qIndex),[first,last]=ROUND_RANGES[r],num=state.qIndex-first+1,total=last-first;
- const reveal=state.status==="reveal",qAnswers=answers[state.qIndex]||{};
- const options=q.a.map((v,i)=>`<div class="opt ${q.type==="tf"?"tf":""} ${reveal&&i===q.c?"correct":""}">${q.type==="tf"?esc(v):`<span class="opt-letter">${"АБВГ"[i]}</span><span>${esc(v.replace(/^[А-Г]\.\s*/,""))}</span>`}</div>`).join("");
- const progress=Array.from({length:total},(_,i)=>`<span class="seg ${i<num-1?"done":i===num-1?"active":""}"></span>`).join("");
- const teamsHtml=Object.entries(teams).map(([id,t])=>`<span class="${qAnswers[id]?"done":""}">${esc(t.name)}${qAnswers[id]?" ✓":""}</span>`).join("");
- const isAssoc=r===3, bg=`url('${ROUND_CONFIG[r].bg}'),url('img/bg.jpg')`;
- return `<div class="view question-view" style="background-image:linear-gradient(90deg,#090d22df,#090d22b8),${bg}"><div class="q-top"><div class="round-label">РАУНД ${r} · ${ROUND_CONFIG[r].title.toUpperCase()}</div><div class="counter">ВОПРОС ${num} / ${total}</div></div><div class="question-main">${isAssoc?`<img class="assoc-image" src="img/assoc${num}.jpg" alt="Картинка-ассоциация ${num}" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;empty&quot;>Добавьте файл img/assoc${num}.jpg</div>')">`:`<div class="q-text">${esc(q.q)}</div>`}</div><div class="options ${q.type==="tf"?"tf-options":""}">${options}</div>${reveal?`<div class="note">${esc(q.note||"")}</div>`:""}<div class="answer-meta"><span>${reveal?"Правильный ответ показан":`Ответили: ${Object.keys(qAnswers).length} / ${Object.keys(teams).length}`}</span><div class="team-status">${teamsHtml}</div></div><div class="bottom"><div class="progress">${progress}</div><div class="timer ${reveal?"":" "}" id="timer">${reveal?"✓":""}</div></div></div>`;
+function afterReveal() {
+  if (state.status !== "reveal") return;
+  const i = state.qIndex, n = i + 1;
+  if (n >= questions.length || roundOf(n) !== roundOf(i)) setState({ ...state, status: "standings", endTime: 0 });
+  else startQuestion(n);
 }
-function renderLeaderboard(final=false){
- const sorted=Object.entries(teams).sort((a,b)=>(Number(b[1].score)||0)-(Number(a[1].score)||0));
- const rows=sorted.map(([id,t],i)=>`<tr><td class="place">${i+1}</td><td>${esc(t.name)}</td><td><b>${Number(t.score)||0}</b></td></tr>`).join("");
- return `<div class="leader-view view"><div class="leader-card panel"><div class="leader-sub">${final?"Игра завершена":`Раунд ${state.round} завершён`}</div><h1 class="leader-title">${final?"Итоговая таблица":"Таблица лидеров"}</h1><table><thead><tr><th>Место</th><th>Команда</th><th>Баллы</th></tr></thead><tbody>${rows||'<tr><td colspan="3">Пока нет команд</td></tr>'}</tbody></table><button class="primary" onclick="${final?"resetGame()":"continueGame()"}">${final?"НОВАЯ ИГРА":state.round===4?"ЗАВЕРШИТЬ ИГРУ":"ПРОДОЛЖИТЬ"}</button></div></div>`;
+function nextRound() {
+  if (state.status !== "standings") return;
+  const n = state.qIndex + 1;
+  if (n >= questions.length) { setState({ status: "finish", qIndex: n, endTime: 0, qType: "abcd", vabank: false, round: 0 }); }
+  else startIntro(roundOf(n));
 }
-function render(){
- const el=document.getElementById("screen");
- if(state.status==="lobby")el.innerHTML=renderLobby();
- else if(state.status==="intro")el.innerHTML=renderIntro();
- else if(state.status==="question"||state.status==="reveal")el.innerHTML=renderQuestion();
- else if(state.status==="leaderboard")el.innerHTML=renderLeaderboard();
- else if(state.status==="finish")el.innerHTML=renderLeaderboard(true);
+function checkAll() {
+  if (state.status !== "question" || isRevealing) return;
+  const ids = Object.keys(teams), qa = answers[state.qIndex] || {};
+  if (ids.length && ids.every(id => qa[id] !== undefined && qa[id] !== null)) revealAnswer();
 }
-setInterval(syncData,700);setInterval(updateClock,150);syncData();
+async function resetGame() {
+  if (!confirm("Сбросить все команды, ответы и начать заново?")) return;
+  isRevealing = false; autoKey = ""; viewKey = "";
+  const st = { status: "lobby", qIndex: -1, endTime: 0, qType: "abcd", vabank: false, round: 0 };
+  await put("", { state: st, teams: null, answers: null });
+  state = st; teams = {}; answers = {}; render(); syncData();
+}
+function ensureAuto() {
+  const key = `${state.status}|${state.qIndex}`;
+  if (state.status !== "intro" && state.status !== "reveal") { autoKey = ""; return; }
+  if (autoKey === key) return;
+  autoKey = key;
+  setTimeout(() => {
+    if (`${state.status}|${state.qIndex}` !== key) return;
+    if (state.status === "intro") startQuestion(state.qIndex); else afterReveal();
+  }, state.status === "intro" ? INTRO_MS : REVEAL_MS);
+}
+function tick() {
+  // страховка: если браузер приостановил музыку — возобновляем
+  if (wantMusic && !muted && music.paused && music.src && !music.error) playMusic();
+  if (state.status !== "question") return;
+  const q = questions[state.qIndex]; if (!q) return;
+  const ms = state.endTime - Date.now(), left = Math.max(0, Math.ceil(ms / 1000));
+  const n = $("#tnum"); if (n) { n.textContent = left; n.classList.toggle("low", left <= 5); }
+  const f = $("#tfill"); if (f) f.style.width = Math.max(0, Math.min(100, ms / (q.time * 10))) + "%";
+  if (left > 0 && left <= 10) {
+    playTick();
+    if (!AUDIO.timer && left !== lastTick) { lastTick = left; beep(left <= 3 ? 2400 : 1700); }
+  }
+  if (ms <= 0) revealAnswer();
+}
+
+/* ===================== ОТРИСОВКА ===================== */
+function setBg(n) { // картинка раунда держится весь раунд; нет файла — общий фон
+  const list = [BG[n], INTRO_BG[n - 1], BG.default].filter(Boolean);
+  $("#bgimg").style.backgroundImage = list.length ? list.map(u => `url('${u}')`).join(",") : "none";
+}
+function board(limit) {
+  const s = Object.values(teams).sort((a, b) => (b.score || 0) - (a.score || 0));
+  const medal = ["🥇", "🥈", "🥉"];
+  const rows = s.slice(0, limit).map((t, i) => `<tr class="${i === 0 ? "top" : ""}"><td>${medal[i] || i + 1}</td><td>${esc(t.name)}</td><td>${t.score || 0}</td></tr>`).join("");
+  const more = s.length > limit ? `<tr><td></td><td style="opacity:.6">…и ещё ${s.length - limit}</td><td></td></tr>` : "";
+  return `<table><thead><tr><th>Место</th><th>Команда</th><th>Баллы</th></tr></thead><tbody>${rows}${more}</tbody></table>`;
+}
+
+function render() {
+  const key = `${state.status}|${state.qIndex}`;
+  if (key !== viewKey) { viewKey = key; draw(); }
+  live();
+  ensureAuto();
+}
+
+function draw() {
+  const v = $("#view"), i = state.qIndex, r = roundOf(i), R = ROUNDS[r], st = state.status;
+  setBg(["lobby", "finish"].includes(st) ? 0 : r + 1);
+  teamSig = "";
+  if (st !== "lobby" && st !== "finish") lobbyMusic(false);
+  if (st === "lobby") {
+    stopMusic(); stopTick(); lobbyMusic(true, AUDIO.lobby);
+    v.innerHTML = `<div class="lobby">
+      <div class="lcol"><div class="qrplate"><canvas id="qr" width="532" height="532"></canvas></div>
+        <div class="qrt">Отсканируйте QR камерой смартфона</div><div class="qrl">${esc(QR_LINK)}</div></div>
+      <div class="rcol"><h1>Команды в игре</h1><div class="teams" id="teams"></div>
+        <div style="display:flex;gap:30px;align-items:center"><button class="pill" id="start" onclick="startGame()">Начать игру</button></div></div></div>`;
+    try { drawQR($("#qr"), QR_LINK); } catch (e) { console.error(e); }
+  } else if (st === "intro") {
+    startMusic(AUDIO.intros[r] || AUDIO.rounds[r], AUDIO.intros[r] ? AUDIO.rounds[r] : "");
+    v.innerHTML = `<div class="iw"><div class="icard"><div class="diamond"><span>${r + 1}</span></div>
+      <div class="ititle">${R.title}</div><hr>
+      <div class="rules">${R.rules.map(x => `<div class="rule"><b class="${x[0].length > 2 ? "s" : ""}">${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div></div></div>`;
+  } else if (st === "question" || st === "reveal") {
+    const q = questions[i], rev = st === "reveal", tf = q.type === "tf", k = i - R.start;
+    if (rev) stopTick(); else if (viewKey.startsWith("question")) lastTick = -1;
+    startMusic(AUDIO.perQuestion[i] || AUDIO.rounds[r], AUDIO.perQuestion[i] ? AUDIO.rounds[r] : "");
+    const main = R.assoc
+      ? `<div class="abox" data-f="${ASSOC.replace("{n}", k + 1)}"><img src="${ASSOC.replace("{n}", k + 1)}" alt="" onerror="this.remove()"></div>`
+      : `<div class="qtext" style="font-size:${q.q.length > 150 ? 46 : 56}px">${esc(q.q.replace(/^\d+\.\s*/, ""))}</div>`;
+    const tiles = q.a.map((t, j) => {
+      const cls = rev ? (j === q.c ? "correct" : "dim") : "";
+      const badge = tf ? "" : `<i>${LET[j]}</i>`;
+      return `<div class="tile ${cls}">${badge}<span>${esc(strip(t))}</span></div>`;
+    }).join("");
+    const segs = Array.from({ length: R.count }, (_, j) => `<div class="${j < k || (rev && j === k) ? "done" : j === k ? "cur" : ""}"></div>`).join("");
+    v.innerHTML = `<div class="qs">
+      <div class="rlabel">Раунд ${r + 1} · ${R.title} · вопрос ${k + 1} из ${R.count}${q.vabank ? " · ставка 1–3 балла" : ""}</div>
+      <div class="qmain">${main}</div>
+      <div class="note">${rev ? esc(q.note) : ""}</div>
+      <div class="tiles ${tf ? "tf" : ""}">${tiles}</div>
+      <div class="foot"><div class="segs">${segs}</div><div id="ans"></div>
+        <div id="tnum">${rev ? "✓" : q.time}</div>
+        ${rev ? "" : `<button class="ghost" onclick="revealAnswer()">Завершить досрочно</button>`}</div>
+      <div id="tbar"><i id="tfill" class="${rev ? "ok" : ""}"></i></div></div>`;
+    tick();
+  } else if (st === "standings") {
+    stopTick();
+    v.innerHTML = `<div class="stand"><div class="scard"><h2>Итоги раунда ${r + 1}</h2>${board(8)}
+      <button class="pill" onclick="nextRound()">Продолжить</button></div></div>`;
+  } else if (st === "finish") {
+    stopMusic(); stopTick(); lobbyMusic(true, AUDIO.finish);
+    v.innerHTML = `<div class="stand"><div class="scard"><h2>Итоговая таблица</h2>${board(8)}
+      <button class="pill" onclick="resetGame()">Новая игра</button></div></div>`;
+  }
+}
+
+// Обновление «живых» частей без перерисовки экрана (ничего не мигает и не сбрасывается)
+function live() {
+  const ids = Object.keys(teams);
+  if (state.status === "lobby") {
+    const sig = ids.map(id => teams[id].name).join("|");
+    if (sig !== teamSig) {
+      teamSig = sig;
+      $("#teams").innerHTML = ids.length
+        ? ids.map(id => `<div class="chip"><i>${esc((teams[id].name || "?").trim().charAt(0).toUpperCase())}</i>${esc(teams[id].name)}</div>`).join("")
+        : `<span class="empty">Пока никто не подключился…</span>`;
+    }
+    $("#start").disabled = !ids.length;
+  } else if (state.status === "question" || state.status === "reveal") {
+    const qa = answers[state.qIndex] || {}, n = ids.filter(id => qa[id] !== undefined && qa[id] !== null).length;
+    const el = $("#ans"); if (el) el.textContent = `Ответили: ${n} из ${ids.length}`;
+  }
+}
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $("#stage").style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener("resize", fit); fit();
+setInterval(syncData, 1000);
+setInterval(tick, 250);
+syncData(); render();
 </script>
-</body></html>
+</body>
+</html>
