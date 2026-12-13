@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Пульт капитана</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #e0f2fe;
+            color: #0f172a;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h2 { color: #0284c7; margin-top: 0; }
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            border: 2px solid #bae6fd;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+        .btn-join {
+            width: 100%;
+            padding: 16px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .pad {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .ans-btn {
+            height: 105px;
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+        }
+        .tf-btn {
+            height: 120px;
+            font-size: 26px;
+        }
+        .c0 { background: #0284c7; }
+        .c1 { background: #0d9488; }
+        .c2 { background: #d97706; }
+        .c3 { background: #7c3aed; }
+        .btn-true { background: #16a34a; }
+        .btn-false { background: #dc2626; }
+        .ans-btn:active { transform: scale(0.96); }
+        .status-msg {
+            font-size: 20px;
+            font-weight: 600;
+            padding: 20px 0;
+        }
+        .bet-box {
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 12px 0;
+        }
+        .bet-title {
+            font-weight: bold;
+            color: #b45309;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .bet-btns {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .bet-btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            border: 2px solid #f59e0b;
+            background: #ffffff;
+            color: #b45309;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .bet-btn.active {
+            background: #f59e0b;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="phone-app">Подключение...</div>
+
+<script>
+    const DB_URL = "https://quiz-4028e-default-rtdb.europe-west1.firebasedatabase.app";
+
+    let teamId = localStorage.getItem('quiz_team_id');
+    let teamName = localStorage.getItem('quiz_team_name');
+    let state = { status: 'lobby', qIndex: -1, qType: 'abcd', vabank: false };
+    let myAnswer = null;
+    let teamData = null;
+    let selectedBet = 1;
+    let lastQIndex = -1;
+
+    async function syncPhone() {
+        try {
+            const res = await fetch(`${DB_URL}/.json`);
+            const data = await res.json();
+            if (data && data.state) {
+                state = data.state;
+                if (state.qIndex !== lastQIndex) {
+                    lastQIndex = state.qIndex;
+                    selectedBet = 1;
+                }
+            }
+
+            if (teamId) {
+                if (data && data.teams && data.teams[teamId]) {
+                    teamData = data.teams[teamId];
+                } else {
+                    localStorage.removeItem('quiz_team_id');
+                    localStorage.removeItem('quiz_team_name');
+                    teamId = null;
+                    teamData = null;
+                }
+            }
+
+            if (teamId && state.qIndex >= 0 && data && data.answers && data.answers[state.qIndex]) {
+                myAnswer = data.answers[state.qIndex][teamId] || null;
+            } else {
+                myAnswer = null;
+            }
+
+            render();
+        } catch (e) {
+            document.getElementById('phone-app').innerHTML = `<div class="status-msg">Ошибка сети. Проверь интернет на телефоне.</div>`;
+        }
+    }
+
+    async function joinGame() {
+        const input = document.getElementById('t-name').value.trim();
+        if (!input) return alert("Введи название команды!");
+        teamId = 't_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        teamName = input;
+        localStorage.setItem('quiz_team_id', teamId);
+        localStorage.setItem('quiz_team_name', teamName);
+
+        teamData = { name: teamName, score: 0 };
+        render();
+
+        await fetch(`${DB_URL}/teams/${teamId}.json`, {
+            method: 'PUT',
+            body: JSON.stringify(teamData)
+        });
+    }
+
+    function setBet(val) {
+        selectedBet = val;
+        render();
+    }
+
+    async function sendChoice(choiceIdx) {
+        if (state.status !== 'question' || myAnswer) return;
+        myAnswer = {
+            choice: choiceIdx,
+            bet: state.vabank ? selectedBet : 0,
+            time: Date.now()
+        };
+        render();
+
+        await fetch(`${DB_URL}/answers/${state.qIndex}/${teamId}.json`, {
+            method: 'PUT',
+            body: JSON.stringify(myAnswer)
+        });
+    }
+
+    setInterval(syncPhone, 1000);
+    syncPhone();
+
+    function render() {
+        const app = document.getElementById('phone-app');
+
+        if (!teamId) {
+            app.innerHTML = `
+                <h2>Вход в квиз</h2>
+                <input type="text" id="t-name" placeholder="Название команды (например: 9Б)">
+                <button class="btn-join" onclick="joinGame()">Войти</button>
+            `;
+            return;
+        }
+
+        const score = teamData ? (teamData.score || 0) : 0;
+        const header = `<div style="color:#64748b; margin-bottom:10px;">Команда: <b>${teamName}</b> | Баллы: <b>${score}</b></div>`;
+
+        if (state.status === 'lobby') {
+            app.innerHTML = `${header}<div class="status-msg">Вы в игре! Смотрите на общий экран и ждите старта.</div>`;
+        } 
+        else if (state.status === 'question') {
+            if (myAnswer) {
+                const labels = state.qType === 'tf' ? ["Правда", "Миф"] : ["А", "Б", "В", "Г"];
+                const betInfo = state.vabank ? ` (ставка: ${myAnswer.bet} б.)` : '';
+                app.innerHTML = `${header}<div class="status-msg" style="color:#16a34a;">Ответ «${labels[myAnswer.choice]}»${betInfo} принят! Ждем остальные команды...</div>`;
+            } else {
+                let betHtml = '';
+                if (state.vabank) {
+                    betHtml = `
+                        <div class="bet-box">
+                            <div class="bet-title">СУПЕРИГРА! Выберите ставку (от 1 до 3 баллов):</div>
+                            <div class="bet-btns">
+                                <button class="bet-btn ${selectedBet === 1 ? 'active' : ''}" onclick="setBet(1)">1</button>
+                                <button class="bet-btn ${selectedBet === 2 ? 'active' : ''}" onclick="setBet(2)">2</button>
+                                <button class="bet-btn ${selectedBet === 3 ? 'active' : ''}" onclick="setBet(3)">3</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                let buttonsHtml = '';
+                if (state.qType === 'tf') {
+                    buttonsHtml = `
+                        <div class="pad">
+                            <button class="ans-btn tf-btn btn-true" onclick="sendChoice(0)">ПРАВДА</button>
+                            <button class="ans-btn tf-btn btn-false" onclick="sendChoice(1)">МИФ</button>
+                        </div>
+                    `;
+                } else {
+                    buttonsHtml = `
+                        <div class="pad">
+                            <button class="ans-btn c0" onclick="sendChoice(0)">А</button>
+                            <button class="ans-btn c1" onclick="sendChoice(1)">Б</button>
+                            <button class="ans-btn c2" onclick="sendChoice(2)">В</button>
+                            <button class="ans-btn c3" onclick="sendChoice(3)">Г</button>
+                        </div>
+                    `;
+                }
+
+                app.innerHTML = `
+                    ${header}
+                    <div style="font-size:18px; font-weight:bold;">Вопрос №${state.qIndex + 1}</div>
+                    ${betHtml}
+                    ${buttonsHtml}
+                `;
+            }
+        } 
+        else if (state.status === 'reveal') {
+            app.innerHTML = `${header}<div class="status-msg">Время вышло! Смотрите правильный ответ на общем экране.</div>`;
+        } 
+        else if (state.status === 'finish') {
+            app.innerHTML = `${header}<div class="status-msg">Игра окончена! Ваш итоговый счет: ${score} баллов.</div>`;
+        }
+    }
+</script>
+</body>
+</html>
