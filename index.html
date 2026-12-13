@@ -43,6 +43,7 @@
             border-radius: 10px;
             font-size: 20px;
             font-weight: bold;
+            cursor: pointer;
         }
         .pad {
             display: grid;
@@ -124,6 +125,7 @@
     let teamData = null;
     let selectedBet = 1;
     let lastQIndex = -1;
+    let isJoining = false;
 
     async function syncPhone() {
         try {
@@ -140,7 +142,8 @@
             if (teamId) {
                 if (data && data.teams && data.teams[teamId]) {
                     teamData = data.teams[teamId];
-                } else {
+                    isJoining = false;
+                } else if (!isJoining) {
                     localStorage.removeItem('quiz_team_id');
                     localStorage.removeItem('quiz_team_name');
                     teamId = null;
@@ -154,15 +157,22 @@
                 myAnswer = null;
             }
 
+            if (!teamId && document.getElementById('t-name')) {
+                return;
+            }
+
             render();
         } catch (e) {
-            document.getElementById('phone-app').innerHTML = `<div class="status-msg">Ошибка сети. Проверь интернет на телефоне.</div>`;
+            if (!document.getElementById('t-name')) {
+                document.getElementById('phone-app').innerHTML = `<div class="status-msg">Ошибка сети. Проверь интернет на телефоне.</div>`;
+            }
         }
     }
 
     async function joinGame() {
         const input = document.getElementById('t-name').value.trim();
         if (!input) return alert("Введи название команды!");
+        isJoining = true;
         teamId = 't_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
         teamName = input;
         localStorage.setItem('quiz_team_id', teamId);
@@ -175,6 +185,7 @@
             method: 'PUT',
             body: JSON.stringify(teamData)
         });
+        isJoining = false;
     }
 
     function setBet(val) {
@@ -204,6 +215,7 @@
         const app = document.getElementById('phone-app');
 
         if (!teamId) {
+            if (document.getElementById('t-name')) return;
             app.innerHTML = `
                 <h2>Вход в квиз</h2>
                 <input type="text" id="t-name" placeholder="Название команды (например: 9Б)">
