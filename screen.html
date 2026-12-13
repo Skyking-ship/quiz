@@ -1,139 +1,103 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Квиз по информатике — Экран ведущего</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            background: #e0f2fe;
-            color: #0f172a;
-            margin: 0;
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            box-sizing: border-box;
-        }
-        .box {
-            background: #ffffff;
-            width: 100%;
-            max-width: 1150px;
-            padding: 35px;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.15);
-            text-align: center;
-        }
-        h1 { color: #0284c7; font-size: 38px; margin-top: 0; }
-        .round-badge {
-            display: inline-block;
-            background: #0284c7;
-            color: white;
-            padding: 8px 22px;
-            border-radius: 20px;
-            font-size: 20px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-        .round-badge.vabank {
-            background: #d97706;
-        }
-        .timer {
-            font-size: 46px;
-            font-weight: bold;
-            color: #dc2626;
-            margin: 10px 0;
-        }
-        .q-text {
-            font-size: 32px;
-            font-weight: 600;
-            margin: 20px 0;
-            line-height: 1.35;
-        }
-        .options {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin: 25px 0;
-        }
-        .opt {
-            background: #f0f9ff;
-            border: 3px solid #bae6fd;
-            padding: 22px;
-            border-radius: 12px;
-            font-size: 25px;
-            font-weight: bold;
-            text-align: left;
-        }
-        .opt.correct {
-            background: #dcfce7;
-            border-color: #16a34a;
-            color: #14532d;
-        }
-        .explanation {
-            background: #fef9c3;
-            border: 2px solid #fde047;
-            color: #854d0e;
-            padding: 15px 25px;
-            border-radius: 12px;
-            font-size: 22px;
-            font-weight: 500;
-            margin: 15px 0;
-        }
-        .teams-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin: 20px 0;
-        }
-        .team-badge {
-            background: #0284c7;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 25px;
-            font-size: 20px;
-            font-weight: bold;
-        }
-        .team-badge.answered { background: #16a34a; }
-        button {
-            background: #0284c7;
-            color: white;
-            border: none;
-            padding: 16px 36px;
-            font-size: 24px;
-            font-weight: bold;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-top: 15px;
-        }
-        button:hover { background: #0369a1; }
-        button:disabled { background: #94a3b8; cursor: not-allowed; }
-        .btn-reset {
-            background: #64748b;
-            font-size: 16px;
-            padding: 10px 20px;
-            margin-top: 40px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-            font-size: 24px;
-        }
-        th, td { padding: 12px; border-bottom: 2px solid #e2e8f0; text-align: center; }
-        th { background: #f0f9ff; color: #0284c7; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Техномир брейн-ринг — экран ведущего</title>
+<style>
+:root{--bg:#080b1b;--panel:rgba(17,22,48,.78);--line:rgba(190,205,255,.2);--cyan:#55dcff;--violet:#9870ff;--green:#39e59b;--muted:#aeb8d7}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#f8f9ff;background:radial-gradient(ellipse at 18% 15%,#20275c 0,transparent 38%),radial-gradient(ellipse at 85% 85%,#321c61 0,transparent 40%),#080b1b}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(140,160,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(140,160,255,.12) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent)}
+#app{position:relative;width:100vw;height:100dvh;padding:2.4vh 3.2vw 2vh;display:flex;flex-direction:column;isolation:isolate}
+.brand{position:absolute;top:2.2vh;left:3.2vw;font-size:clamp(13px,1.05vw,22px);font-weight:900;letter-spacing:.13em;color:#fff;text-shadow:0 0 22px #55dcff66;z-index:5}
+.brand span{color:var(--cyan)}
+.sound{position:absolute;right:3.2vw;top:1.6vh;z-index:8;border:1px solid var(--line);border-radius:50px;background:#ffffff12;color:white;padding:10px 17px;font-size:clamp(12px,.9vw,17px);cursor:pointer;backdrop-filter:blur(14px)}
+.view{width:100%;height:100%;display:flex;flex-direction:column;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:26px;box-shadow:0 22px 70px #0006,inset 0 1px #ffffff12;backdrop-filter:blur(20px)}
+.lobby{display:grid;grid-template-columns:minmax(320px,.82fr) 1.18fr;gap:4vw;align-items:center;padding:5vh 2vw 2vh;height:100%}
+.qr-side{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.qr-card{width:min(31vh,20vw);aspect-ratio:1;background:#fff;border-radius:22px;padding:14px;box-shadow:0 0 55px #55dcff35}
+.qr-card img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.scan{font-size:clamp(19px,1.8vw,36px);font-weight:850;margin:2.5vh 0 .7vh;max-width:520px;line-height:1.15}
+.url{font-size:clamp(13px,.95vw,18px);color:#c4cce8;letter-spacing:.04em}
+.lobby-right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh}
+.eyebrow{font-size:clamp(13px,1vw,20px);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+.lobby-title{font-size:clamp(34px,4vw,78px);font-weight:950;line-height:1.02;text-align:center;margin:0;text-shadow:0 8px 40px #0008}
+.team-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;min-height:65px}
+.team-chip{display:flex;align-items:center;gap:12px;padding:12px 19px;border-radius:16px;background:#ffffff10;border:1px solid #ffffff20;font-size:clamp(16px,1.25vw,24px);font-weight:750}
+.team-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#071023;font-weight:950}
+.primary{border:0;border-radius:999px;padding:18px 54px;color:white;font-size:clamp(19px,1.55vw,30px);font-weight:900;letter-spacing:.02em;cursor:pointer;background:linear-gradient(105deg,#6956ed,#a34ff3);box-shadow:0 10px 35px #8554ff55;transition:.2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.12)}.primary:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.small-action{border:1px solid #ffffff24;background:#ffffff0b;color:#b9c3e3;border-radius:30px;padding:9px 18px;font-size:14px;cursor:pointer}
+.round-intro{height:100%;display:grid;place-items:center;padding-top:3vh}
+.intro-card{width:min(1120px,86vw);min-height:56vh;padding:7vh 6vw 5vh;position:relative;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.round-diamond{position:absolute;left:0;top:0;transform:translate(-28%,-35%) rotate(45deg);width:92px;height:92px;border-radius:18px;background:linear-gradient(135deg,#62e5ff,#8a61ff);box-shadow:0 0 40px #65caff77;display:grid;place-items:center}
+.round-diamond b{transform:rotate(-45deg);font-size:40px;color:#091126}
+.intro-kicker{font-size:clamp(14px,1.1vw,22px);color:var(--cyan);font-weight:850;letter-spacing:.22em;text-transform:uppercase}
+.intro-title{font-size:clamp(42px,5.1vw,96px);line-height:1.05;margin:2vh 0 4vh;font-weight:950}
+.intro-rule{height:1px;background:linear-gradient(90deg,transparent,#d9e2ff88,transparent);margin:0 0 4vh}
+.rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.rule-item{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
+.rule-num{font-size:clamp(35px,3.2vw,62px);font-weight:950;color:var(--cyan);line-height:1}
+.rule-text{font-size:clamp(14px,1.15vw,22px);color:#e1e6fa;max-width:170px;line-height:1.25}
+.question-view{padding-top:7vh;padding-bottom:1vh;gap:1.6vh;background-size:cover;background-position:center;border-radius:22px}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.round-label{color:var(--cyan);font-size:clamp(13px,1vw,20px);font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.counter{color:#c0c9e6;font-size:clamp(14px,1vw,20px)}
+.question-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1vh 4vw;text-align:center}
+.q-text{font-size:clamp(30px,3.1vw,62px);line-height:1.17;font-weight:900;max-width:1500px;text-shadow:0 4px 20px #000b}
+.assoc-image{max-height:48vh;max-width:75vw;object-fit:contain;border-radius:22px;filter:drop-shadow(0 15px 35px #0009)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin:1vh 0 1.4vh}
+.opt{min-height:11vh;padding:1.6vh 2vw;border-radius:18px;border:1px solid #ffffff2a;background:rgba(13,18,42,.83);backdrop-filter:blur(15px);display:flex;align-items:center;gap:18px;font-size:clamp(18px,1.55vw,31px);font-weight:800;box-shadow:inset 0 1px #ffffff12;transition:.25s}
+.opt-letter{flex:0 0 48px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#ffffff13;color:var(--cyan);font-size:24px}
+.opt.correct{background:linear-gradient(110deg,#0d714e,#0b9864);border:2px solid #5affb7;box-shadow:0 0 35px #25e99a55}
+.opt.correct .opt-letter{background:#b4ffdc;color:#06442e}
+.opt.tf{text-align:center;justify-content:center;font-size:clamp(24px,2.2vw,43px)}
+.answer-meta{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#b8c2e0;font-size:clamp(12px,.9vw,17px);min-height:30px}
+.team-status{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.team-status span{padding:6px 12px;border-radius:20px;background:#ffffff10;border:1px solid #ffffff1a}
+.team-status .done{color:#5dffb5;border-color:#39e59b66}
+.bottom{display:flex;align-items:center;gap:20px;margin-top:auto}
+.progress{display:flex;gap:6px;flex:1}
+.seg{height:7px;flex:1;border-radius:8px;background:#ffffff22}.seg.active{background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 12px #55dcff77}.seg.done{background:#54dcb8}
+.timer{min-width:105px;text-align:right;font-size:clamp(21px,1.8vw,36px);font-weight:950;color:#fff;font-variant-numeric:tabular-nums}
+.timer.low{color:#ff7897}
+.note{font-size:clamp(13px,.95vw,18px);color:#d5dcf4;text-align:center;margin:0 0 .6vh}
+.leader-view{height:100%;align-items:center;justify-content:center;padding-top:5vh}
+.leader-card{width:min(1120px,88vw);padding:4vh 5vw;text-align:center}
+.leader-title{font-size:clamp(38px,4vw,76px);font-weight:950;margin:0 0 2vh}
+.leader-sub{color:var(--cyan);font-size:clamp(14px,1vw,20px);letter-spacing:.16em;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;margin:2vh 0 3vh;font-size:clamp(19px,1.5vw,29px)}
+th,td{padding:1.35vh 1vw;border-bottom:1px solid #ffffff1a;text-align:center}th{color:#aab7dc;font-size:.72em;text-transform:uppercase;letter-spacing:.12em}td:nth-child(2){font-weight:850;text-align:left}.place{color:var(--cyan);font-weight:950}
+.empty{color:var(--muted);font-size:20px}
+.error{margin:auto;text-align:center;color:#ff9aac;font-size:24px}
+@media(max-aspect-ratio:4/3){.lobby{grid-template-columns:.8fr 1.2fr}.qr-card{width:25vw}.opt{min-height:10vh}}
+</style>
 </head>
 <body>
-
-<div class="box" id="app">Подключение к базе...</div>
-
+<div id="app">
+<div class="brand">ТЕХНОМИР <span>БРЕЙН-РИНГ</span></div>
+<button class="sound" id="soundBtn" onclick="toggleSound()">♫ Звук: выкл.</button>
+<div class="view" id="screen">Подключение к игровой комнате…</div>
+</div>
 <script>
-    const DB_URL = "https://quiz-4028e-default-rtdb.europe-west1.firebasedatabase.app";
-
-    const questions = [
+const DB_URL = "https://quiz-4028e-default-rtdb.europe-west1.firebasedatabase.app";
+const JOIN_URL = "https://clck.ru/3XcttF";
+const QR_DATA = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATgAAAE4CAIAAABAHXg9AAAGeElEQVR4nO3dsa0cNxRAUctQBc7cgfuvRh04cwvrxJFhQqBB4vFK54SCMDO7+y8YPJDz5fP5/AK87dfpBwC+T6gQIFQIECoECBUChAoBQoUAoUKAUCFAqBAgVAgQKgQIFQKECgFChQChQoBQIUCoECBUCBAqBAgVAoQKAUKFgK+nLvTb73+cutRVf/357T//fff5T11n9/ort+87df3bz3Pb7u+4YkWFAKFCgFAhQKgQIFQIECoECBUCjs1RV07NkXadmovuXn/q8556/tfmybsqf2+7rKgQIFQIECoECBUChAoBQoUAoULA9TnqytS+zZVTc9Hb89vbdueiu593ar762t/bLisqBAgVAoQKAUKFAKFCgFAhQKgQMDZHfc3t82Yr5wlPeW2e/BorKgQIFQKECgFChQChQoBQIUCoEGCO+o/6fsVTc91T6uckv8aKCgFChQChQoBQIUCoECBUCBAqBIzNUV+bj03t83zte9h16vlfm+u+xooKAUKFAKFCgFAhQKgQIFQIECoEXJ+jVs6bnTq/t/L/d009T+XvbZcVFQKECgFChQChQoBQIUCoECBUCDg2R63v91u5/b7Tldfmpa/9vq89z21WVAgQKgQIFQKECgFChQChQoBQISD/ftTdueVq/rY7hzx135Xd60/tw5x6r+lr+3Vvfw9WVAgQKgQIFQKECgFChQChQoBQISAzR52a161Uzr+dmgPvuv15Tz3Pqf+/y4oKAUKFAKFCgFAhQKgQIFQIECoEfPl8PldvcHuf5NT+wF2vPc/Kqfnq1PnGu9dZeW3ObEWFAKFCgFAhQKgQIFQIECoECBUCrs9RV+pzxdvz26l9lSu356uVeeyp++6yokKAUCFAqBAgVAgQKgQIFQKECgHHzvXdnY+dmivW34c5NVc89Xu9tm9z5bV9trusqBAgVAgQKgQIFQKECgFChQChQkDm/agrt+eQlX2zK6993qn57SlTz2NFhQChQoBQIUCoECBUCBAqBAgVAo6d6/vavsTXzqGtf95T15m67+51VqZ+XysqBAgVAoQKAUKFAKFCgFAhQKgQcP39qK/tG1z5Uedvu6a+h93rT817p1hRIUCoECBUCBAqBAgVAoQKAUKFgMy5vrtzsFPzsan3lN42NSecmj9P7Y89xYoKAUKFAKFCgFAhQKgQIFQIECoEjO1H/VHPZa2cZ7vrtfN7V177fU+xokKAUCFAqBAgVAgQKgQIFQKECgHX56grt/cZrpiX/j+V7+01p743KyoECBUChAoBQoUAoUKAUCFAqBBwbI5a3wd4ar732ns1V07NJ3+2/bG7z3OKFRUChAoBQoUAoUKAUCFAqBAgVAi4Pkddub3vdPe+lX2er82TT5nan7zy2jzcigoBQoUAoUKAUCFAqBAgVAgQKgR8nX6Af5s6p3dqf+OpuV/lfOOV1+bbK1PfsxUVAoQKAUKFAKFCgFAhQKgQIFQIGDvX97X52Gtzxdv3ndrXuuu1c5tXnOsLCBUKhAoBQoUAoUKAUCFAqBDw3PtRX5tf1fd5nnr+29eZOkd36j2uu6yoECBUCBAqBAgVAoQKAUKFAKFCwPVzfV/bn7myep6p/ZmvzZ+n5qtTXntOKyoECBUChAoBQoUAoUKAUCFAqBBwbD9q3dS5uJX9orvX2TV1zvDt9+Lajwo/EaFCgFAhQKgQIFQIECoECBUCrp/r+5rbc85T9911+zmn9tPennOuvHYusRUVAoQKAUKFAKFCgFAhQKgQIFQIuH6ub+W9l1P7S3evc+r7fG0/6q7KXPoUKyoECBUChAoBQoUAoUKAUCFAqBBwfY668to+z8pc7va8d+o6u9e/bXfO7FxfQKhQIFQIECoECBUChAoBQoWAsTlqxan52NS+1pVT59a+dp36e2JXrKgQIFQIECoECBUChAoBQoUAoUKAOep3vLavcup5Xns/6u59b8+l7UcFhAoFQoUAoUKAUCFAqBAgVAgYm6NOvVdzyqn9litT+yd3z7ldub0vtHL+84oVFQKECgFChQChQoBQIUCoECBUCLg+R516v+VtU/sbd92e35667+3ze1dO7ct1ri8gVCgQKgQIFQKECgFChQChQsCXz+cz/QzAd1hRIUCoECBUCBAqBAgVAoQKAUKFAKFCgFAhQKgQIFQIECoECBUChAoBQoUAoUKAUCFAqBAgVAgQKgQIFQKECgFChYC/AX9cCUtlOPOzAAAAAElFTkSuQmCC";
+const ROUND_CONFIG = {
+  1:{title:"Правда или миф",seconds:20,points:1,rule1:"вопросов в раунде",rule2:"балл за ответ",rule3:"секунд на раздумья",bg:"img/bg-round1.jpg",music:"audio/round1.mp3"},
+  2:{title:"Железная логика",seconds:40,points:2,rule1:"вопросов в раунде",rule2:"балла за ответ",rule3:"секунд на раздумья",bg:"img/bg-round2.jpg",music:"audio/round2.mp3"},
+  3:{title:"ИТ-ассоциации",seconds:30,points:2,rule1:"вопросов в раунде",rule2:"балла за ответ",rule3:"секунд на раздумья",bg:"img/bg-round3.jpg",music:"audio/round3.mp3"},
+  4:{title:"Ва-банк",seconds:45,points:"1–3",rule1:"вопроса в раунде",rule2:"ставка от 1 до 3",rule3:"секунд на раздумья",bg:"img/bg-round4.jpg",music:"audio/round4.mp3"}
+};
+const AUDIO = {timer:"audio/timer.mp3",correct:"audio/correct.mp3",wrong:"audio/wrong.mp3"};
+const ROUND_RANGES = {1:[0,6],2:[6,11],3:[11,16],4:[16,20]};
+const ROUND_INTRO_MS = 3000, REVEAL_MS = 3000;
+const audioEls={}; let soundOn=false,lastMusic="",lastStatus="",lastQ=-1;
+let state={status:"lobby",qIndex:-1,endTime:0,qType:"abcd",vabank:false};
+let teams={},answers={},transitionBusy=false,localTimer=null;
+const questions = [
         // РАУНД 1. РАЗМИНКА: ПРАВДА ИЛИ МИФ (20 сек, 1 балл)
         {
             round: "Раунд 1. Разминка: «Правда или миф» (1 балл)",
@@ -372,204 +336,120 @@
             note: "Тест Тьюринга — предложен английским математиком Аланом Тьюрингом."
         }
     ];
-
-    let state = { status: 'lobby', qIndex: -1, endTime: 0, qType: 'abcd', vabank: false };
-    let teams = {};
-    let answers = {};
-    let isRevealing = false;
-
-    async function syncData() {
-        try {
-            const res = await fetch(`${DB_URL}/.json`);
-            const data = await res.json();
-            if (data && data.state) state = data.state;
-            teams = (data && data.teams) ? data.teams : {};
-            answers = (data && data.answers) ? data.answers : {};
-            checkAllAnswered();
-            render();
-        } catch (e) {
-            document.getElementById('app').innerHTML = `
-                <h2>Нет связи с базой данных</h2>
-                <p>Проверь подключение к интернету или переключи компьютер на мобильную раздачу.</p>
-            `;
-        }
-    }
-
-    async function startQuestion(idx) {
-        isRevealing = false;
-        if (idx >= questions.length) {
-            state = { status: 'finish', qIndex: idx, endTime: 0, qType: 'abcd', vabank: false };
-        } else {
-            const q = questions[idx];
-            state = {
-                status: 'question',
-                qIndex: idx,
-                endTime: Date.now() + q.time * 1000,
-                qType: q.type,
-                vabank: q.vabank
-            };
-        }
-        render();
-        await fetch(`${DB_URL}/state.json`, {
-            method: 'PUT',
-            body: JSON.stringify(state)
-        });
-    }
-
-    async function revealAnswer() {
-        if (state.status !== 'question' || isRevealing) return;
-        isRevealing = true;
-
-        const qIdx = state.qIndex;
-        const q = questions[qIdx];
-        const correctIdx = q.c;
-        const qAnswers = answers[qIdx] || {};
-
-        for (const tid of Object.keys(teams)) {
-            let currentScore = teams[tid].score || 0;
-            const ans = qAnswers[tid];
-
-            if (ans !== undefined) {
-                if (q.vabank) {
-                    const bet = ans.bet || 1;
-                    if (ans.choice === correctIdx) {
-                        currentScore += bet;
-                    } else {
-                        currentScore -= bet;
-                    }
-                } else {
-                    if (ans.choice === correctIdx) {
-                        currentScore += q.points;
-                    }
-                }
-                teams[tid].score = currentScore;
-                await fetch(`${DB_URL}/teams/${tid}/score.json`, {
-                    method: 'PUT',
-                    body: JSON.stringify(currentScore)
-                });
-            }
-        }
-
-        state.status = 'reveal';
-        render();
-        await fetch(`${DB_URL}/state/status.json`, {
-            method: 'PUT',
-            body: JSON.stringify('reveal')
-        });
-    }
-
-    function checkAllAnswered() {
-        if (state.status !== 'question' || isRevealing) return;
-        const teamIds = Object.keys(teams);
-        const qAnswers = answers[state.qIndex] || {};
-        if (teamIds.length > 0 && Object.keys(qAnswers).length >= teamIds.length) {
-            revealAnswer();
-        }
-    }
-
-    async function resetGame() {
-        if (!confirm("Сбросить все команды, ответы и начать заново?")) return;
-        isRevealing = false;
-        const initial = {
-            state: { status: 'lobby', qIndex: -1, endTime: 0, qType: 'abcd', vabank: false },
-            teams: null,
-            answers: null
-        };
-        await fetch(`${DB_URL}/.json`, {
-            method: 'PUT',
-            body: JSON.stringify(initial)
-        });
-        syncData();
-    }
-
-    function updateTimer() {
-        const timerEl = document.getElementById('timer-display');
-        if (!timerEl || state.status !== 'question') return;
-        const left = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
-        timerEl.innerText = `Осталось: ${left} сек.`;
-        if (left === 0) {
-            revealAnswer();
-        }
-    }
-
-    setInterval(syncData, 1000);
-    setInterval(updateTimer, 250);
-    syncData();
-
-    function render() {
-        const app = document.getElementById('app');
-        const teamIds = Object.keys(teams);
-
-        if (state.status === 'lobby') {
-            let badges = teamIds.map(id => `<div class="team-badge">${teams[id].name}</div>`).join('');
-            app.innerHTML = `
-                <h1>Интеллектуальный квиз по информатике</h1>
-                <p style="font-size: 24px;">Капитаны, откройте пульт на телефоне и введите название команды.</p>
-                <div class="teams-list">${badges || '<span style="color:#64748b; font-size:20px;">Пока никто не подключился...</span>'}</div>
-                <button onclick="startQuestion(0)" ${teamIds.length === 0 ? 'disabled' : ''}>Начать квиз</button>
-                <br><button class="btn-reset" onclick="resetGame()">Очистить комнату</button>
-            `;
-        } 
-        else if (state.status === 'question' || state.status === 'reveal') {
-            const q = questions[state.qIndex];
-            const qAnswers = answers[state.qIndex] || {};
-            const isReveal = state.status === 'reveal';
-
-            let optsHtml = q.a.map((optText, i) => {
-                const cls = (isReveal && i === q.c) ? 'opt correct' : 'opt';
-                return `<div class="${cls}" style="${q.type === 'tf' ? 'text-align:center; font-size:32px;' : ''}">${optText}</div>`;
-            }).join('');
-
-            let statusBadges = teamIds.map(id => {
-                const ans = qAnswers[id];
-                const done = ans !== undefined;
-                const betText = (done && q.vabank) ? ` [ставка: ${ans.bet}]` : '';
-                return `<div class="team-badge ${done ? 'answered' : ''}">${teams[id].name}${done ? ' (ответили' + betText + ')' : ''}</div>`;
-            }).join('');
-
-            app.innerHTML = `
-                <div class="round-badge ${q.vabank ? 'vabank' : ''}">${q.round}</div>
-                <div style="font-size: 18px; color: #64748b;">Вопрос ${state.qIndex + 1} из ${questions.length}</div>
-                ${!isReveal ? `<div class="timer" id="timer-display">Осталось: ...</div>` : `<div class="timer" style="color:#16a34a;">Время вышло!</div>`}
-                <div class="q-text">${q.q}</div>
-                <div class="options">${optsHtml}</div>
-                ${isReveal ? `<div class="explanation">${q.note}</div>` : ''}
-                <div class="teams-list">${statusBadges}</div>
-                ${!isReveal 
-                    ? `<button onclick="revealAnswer()">Завершить досрочно</button>` 
-                    : `<button onclick="startQuestion(${state.qIndex + 1})">${state.qIndex + 1 < questions.length ? 'Следующий вопрос' : 'Итоги игры'}</button>`
-                }
-            `;
-            updateTimer();
-        }
-        else if (state.status === 'finish') {
-            const sorted = teamIds.map(id => teams[id]).sort((a, b) => (b.score || 0) - (a.score || 0));
-            let rows = sorted.map((t, idx) => `
-                <tr>
-                    <td>${idx + 1}</td>
-                    <td>${t.name}</td>
-                    <td><b>${t.score || 0}</b></td>
-                </tr>
-            `).join('');
-
-            app.innerHTML = `
-                <h1>Итоговая таблица</h1>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Место</th>
-                            <th>Команда</th>
-                            <th>Баллы</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${rows}
-                    </tbody>
-                </table>
-                <button class="btn-reset" onclick="resetGame()">Новая игра</button>
-            `;
-        }
-    }
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function db(path,method="GET",value){const r=await fetch(`${DB_URL}/${path}.json`,{method,headers:{"Content-Type":"application/json"},body:method==="GET"?undefined:JSON.stringify(value),cache:"no-store"});if(!r.ok)throw new Error(`Firebase HTTP ${r.status}`);return r.status===204?null:r.json();}
+async function syncData(){
+ try{const data=await db("");if(!data)return;
+  const incoming=data.state||state;
+  const changed=incoming.status!==state.status||incoming.qIndex!==state.qIndex;
+  state=incoming;teams=data.teams||{};answers=data.answers||{};
+  if(changed){transitionBusy=false;localTimer=null;handleStateChange();}
+  checkAllAnswered();render();
+ }catch(e){document.getElementById("screen").innerHTML=`<div class="error">Нет связи с игровой базой данных.<br><small>${esc(e.message)}</small></div>`;}
+}
+function handleStateChange(){
+ if(state.status==="question"&&state.qIndex!==lastQ){lastQ=state.qIndex;playRoundMusic(questions[state.qIndex]);}
+ if(state.status==="reveal"){playRevealSound();}
+ if(state.status==="lobby"||state.status==="leaderboard"||state.status==="finish")stopMusic();
+}
+function roundOf(idx){if(idx<6)return 1;if(idx<11)return 2;if(idx<16)return 3;return 4;}
+function roundQuestionCount(r){const [a,b]=ROUND_RANGES[r];return b-a;}
+async function writeState(next){state=next;render();await db("state","PUT",next);}
+async function startRound(r){
+ const [first]=ROUND_RANGES[r];
+ await writeState({status:"intro",qIndex:first-1,round:r,introEndTime:Date.now()+ROUND_INTRO_MS,qType:"abcd",vabank:false});
+}
+async function startQuestion(idx){
+ if(idx>=questions.length){await writeState({status:"finish",qIndex:idx,round:4,endTime:0});return;}
+ const q=questions[idx],r=roundOf(idx);
+ await writeState({status:"question",qIndex:idx,round:r,endTime:Date.now()+q.time*1000,qType:q.type,vabank:q.vabank||false});
+}
+async function revealAnswer(){
+ if(state.status!=="question"||transitionBusy)return;transitionBusy=true;
+ const idx=state.qIndex,q=questions[idx],qAnswers=answers[idx]||{};
+ const updates={};
+ for(const [tid,t] of Object.entries(teams)){
+  const ans=qAnswers[tid];if(!ans)continue;
+  let score=Number(t.score)||0;
+  if(q.vabank){const bet=Math.min(3,Math.max(1,Number(ans.bet)||1));score+=ans.choice===q.c?bet:-bet;}
+  else if(ans.choice===q.c)score+=q.points;
+  updates[`teams/${tid}/score`]=score;
+ }
+ try{
+  if(Object.keys(updates).length)await db(".","PATCH",updates);
+  const next={...state,status:"reveal",revealEndTime:Date.now()+REVEAL_MS,scored:true};
+  await writeState(next);playRevealSound();
+ }catch(e){transitionBusy=false;console.error(e);}
+}
+function checkAllAnswered(){
+ if(state.status!=="question"||transitionBusy)return;
+ const ids=Object.keys(teams),got=answers[state.qIndex]||{};
+ if(ids.length>0&&ids.every(id=>got[id]!==undefined))revealAnswer();
+}
+async function afterReveal(){
+ if(state.status!=="reveal"||transitionBusy)return;transitionBusy=true;
+ const idx=state.qIndex,r=roundOf(idx),end=ROUND_RANGES[r][1];
+ try{if(idx+1<end)await startQuestion(idx+1);else await writeState({status:"leaderboard",qIndex:idx,round:r,endTime:0});}
+ finally{transitionBusy=false;}
+}
+async function continueGame(){
+ if(state.status!=="leaderboard")return;
+ if(state.round>=4)await writeState({status:"finish",qIndex:questions.length,round:4,endTime:0});
+ else await startRound(state.round+1);
+}
+async function resetGame(){
+ if(!confirm("Сбросить команды, ответы и начать заново?"))return;
+ transitionBusy=false;lastQ=-1;await db("","PUT",{state:{status:"lobby",qIndex:-1,endTime:0,qType:"abcd",vabank:false},teams:null,answers:null});await syncData();
+}
+function updateClock(){
+ if(state.status==="intro"){
+  if(Date.now()>=state.introEndTime&&!transitionBusy){transitionBusy=true;startQuestion(state.qIndex+1).finally(()=>transitionBusy=false);}
+ }
+ if(state.status==="question"){
+  const left=Math.max(0,Math.ceil((state.endTime-Date.now())/1000));
+  const el=document.getElementById("timer");if(el){el.textContent=`${left}с`;el.classList.toggle("low",left<=8);}
+  if(left===0)revealAnswer();
+  if(soundOn&&left>0&&left<=10&&Math.floor((state.endTime-Date.now())/1000)!==localTimer){localTimer=Math.floor((state.endTime-Date.now())/1000);playAudio(AUDIO.timer,false);}
+ }
+ if(state.status==="reveal"&&Date.now()>=Number(state.revealEndTime||0)&&!transitionBusy)afterReveal();
+ if(state.status==="intro"){const el=document.getElementById("intro-count");if(el)el.textContent=Math.max(0,Math.ceil((state.introEndTime-Date.now())/1000));}
+}
+function playAudio(src,loop=false){if(!soundOn)return;try{const a=new Audio(src);a.loop=loop;a.volume=.35;a.play().catch(()=>{});return a;}catch(e){}}
+let music=null;
+function playRoundMusic(q){const r=roundOf(state.qIndex),src=ROUND_CONFIG[r].music;if(!soundOn||src===lastMusic)return;stopMusic();lastMusic=src;try{music=new Audio(src);music.loop=true;music.volume=.2;music.play().catch(()=>{});}catch(e){}}
+function stopMusic(){if(music){music.pause();music.currentTime=0;music=null;}lastMusic="";}
+function playRevealSound(){if(!soundOn)return;const q=questions[state.qIndex],got=answers[state.qIndex]||{};const vals=Object.values(got).filter(Boolean);const correct=vals.filter(a=>a.choice===q.c).length;const wrong=vals.length-correct;playAudio(correct>=wrong?AUDIO.correct:AUDIO.wrong);}
+function toggleSound(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"♫ Звук: вкл.":"♫ Звук: выкл.";if(!soundOn)stopMusic();else if(state.status==="question")playRoundMusic(questions[state.qIndex]);}
+function renderLobby(){
+ const list=Object.entries(teams).map(([id,t],i)=>`<div class="team-chip"><span class="team-icon">${i+1}</span>${esc(t.name)}</div>`).join("");
+ return `<div class="lobby"><div class="qr-side"><div class="qr-card"><img src="${QR_DATA}" alt="QR-код для входа"></div><div class="scan">Отсканируйте QR камерой смартфона</div><div class="url">${JOIN_URL}</div></div><div class="lobby-right"><div class="eyebrow">Интеллектуальная битва начинается</div><h1 class="lobby-title">ПОДКЛЮЧАЙТЕСЬ<br>К ИГРЕ</h1><div class="team-grid">${list||'<div class="empty">Ожидаем подключения команд…</div>'}</div><div style="font-size:16px;color:#b9c3e3">${Object.keys(teams).length} команд(ы) в комнате</div><button class="primary" onclick="startRound(1)" ${Object.keys(teams).length?"":"disabled"}>НАЧАТЬ ИГРУ</button><button class="small-action" onclick="resetGame()">Очистить комнату</button></div></div>`;
+}
+function renderIntro(){
+ const r=state.round||roundOf(state.qIndex+1),cfg=ROUND_CONFIG[r],count=roundQuestionCount(r);
+ return `<div class="round-intro"><div class="intro-card panel"><div class="round-diamond"><b>${r}</b></div><div class="intro-kicker">Раунд ${r} · Техномир брейн-ринг</div><h1 class="intro-title">${cfg.title}</h1><div class="intro-rule"></div><div class="rule-grid"><div class="rule-item"><div class="rule-num">${count}</div><div class="rule-text">${cfg.rule1}</div></div><div class="rule-item"><div class="rule-num">${cfg.points}</div><div class="rule-text">${cfg.rule2}</div></div><div class="rule-item"><div class="rule-num">${cfg.seconds}</div><div class="rule-text">${cfg.rule3}</div></div></div><div style="margin-top:4vh;color:#c2cbea;font-size:17px">Начинаем через <b id="intro-count">3</b>…</div></div></div>`;
+}
+function renderQuestion(){
+ const q=questions[state.qIndex],r=roundOf(state.qIndex),[first,last]=ROUND_RANGES[r],num=state.qIndex-first+1,total=last-first;
+ const reveal=state.status==="reveal",qAnswers=answers[state.qIndex]||{};
+ const options=q.a.map((v,i)=>`<div class="opt ${q.type==="tf"?"tf":""} ${reveal&&i===q.c?"correct":""}">${q.type==="tf"?esc(v):`<span class="opt-letter">${"АБВГ"[i]}</span><span>${esc(v.replace(/^[А-Г]\.\s*/,""))}</span>`}</div>`).join("");
+ const progress=Array.from({length:total},(_,i)=>`<span class="seg ${i<num-1?"done":i===num-1?"active":""}"></span>`).join("");
+ const teamsHtml=Object.entries(teams).map(([id,t])=>`<span class="${qAnswers[id]?"done":""}">${esc(t.name)}${qAnswers[id]?" ✓":""}</span>`).join("");
+ const isAssoc=r===3, bg=`url('${ROUND_CONFIG[r].bg}'),url('img/bg.jpg')`;
+ return `<div class="view question-view" style="background-image:linear-gradient(90deg,#090d22df,#090d22b8),${bg}"><div class="q-top"><div class="round-label">РАУНД ${r} · ${ROUND_CONFIG[r].title.toUpperCase()}</div><div class="counter">ВОПРОС ${num} / ${total}</div></div><div class="question-main">${isAssoc?`<img class="assoc-image" src="img/assoc${num}.jpg" alt="Картинка-ассоциация ${num}" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;empty&quot;>Добавьте файл img/assoc${num}.jpg</div>')">`:`<div class="q-text">${esc(q.q)}</div>`}</div><div class="options ${q.type==="tf"?"tf-options":""}">${options}</div>${reveal?`<div class="note">${esc(q.note||"")}</div>`:""}<div class="answer-meta"><span>${reveal?"Правильный ответ показан":`Ответили: ${Object.keys(qAnswers).length} / ${Object.keys(teams).length}`}</span><div class="team-status">${teamsHtml}</div></div><div class="bottom"><div class="progress">${progress}</div><div class="timer ${reveal?"":" "}" id="timer">${reveal?"✓":""}</div></div></div>`;
+}
+function renderLeaderboard(final=false){
+ const sorted=Object.entries(teams).sort((a,b)=>(Number(b[1].score)||0)-(Number(a[1].score)||0));
+ const rows=sorted.map(([id,t],i)=>`<tr><td class="place">${i+1}</td><td>${esc(t.name)}</td><td><b>${Number(t.score)||0}</b></td></tr>`).join("");
+ return `<div class="leader-view view"><div class="leader-card panel"><div class="leader-sub">${final?"Игра завершена":`Раунд ${state.round} завершён`}</div><h1 class="leader-title">${final?"Итоговая таблица":"Таблица лидеров"}</h1><table><thead><tr><th>Место</th><th>Команда</th><th>Баллы</th></tr></thead><tbody>${rows||'<tr><td colspan="3">Пока нет команд</td></tr>'}</tbody></table><button class="primary" onclick="${final?"resetGame()":"continueGame()"}">${final?"НОВАЯ ИГРА":state.round===4?"ЗАВЕРШИТЬ ИГРУ":"ПРОДОЛЖИТЬ"}</button></div></div>`;
+}
+function render(){
+ const el=document.getElementById("screen");
+ if(state.status==="lobby")el.innerHTML=renderLobby();
+ else if(state.status==="intro")el.innerHTML=renderIntro();
+ else if(state.status==="question"||state.status==="reveal")el.innerHTML=renderQuestion();
+ else if(state.status==="leaderboard")el.innerHTML=renderLeaderboard();
+ else if(state.status==="finish")el.innerHTML=renderLeaderboard(true);
+}
+setInterval(syncData,700);setInterval(updateClock,150);syncData();
 </script>
-</body>
-</html>
+</body></html>
